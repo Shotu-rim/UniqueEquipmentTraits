@@ -1,5 +1,4 @@
-﻿
-using UniqueEquipmentTraits.Core;
+﻿using UniqueEquipmentTraits.Core;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -39,10 +38,10 @@ namespace UniqueEquipmentTraits.Effects
             );
 
             context.Report(
-                $"{context.Attacker.LabelShort} delivered a concussive blow to " +
-                $"{context.Victim.LabelShort}, attempting to stun them for " +
-                $"{stunTicks / 60f:F2} seconds.");
-
+                "UET_Message_ConcussiveStun".Translate(
+                    context.Attacker.LabelShort,
+                    context.Victim.LabelShort,
+                    UETTimeUtility.FormatTicks(stunTicks)));
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 using UniqueEquipmentTraits.Effects;
@@ -14,6 +13,22 @@ namespace UniqueEquipmentTraits.Core.Armor
         ArmorTraitWorker,
         IArmorDamageInterceptor
     {
+        public static float GetDurabilityCostReduction(
+            QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Masterwork:
+                    return 0.60f;
+
+                case QualityCategory.Legendary:
+                    return 0.80f;
+
+                default:
+                    return 0f;
+            }
+        }
+
         public bool CanInterceptDamage(
             Pawn pawn,
             Apparel apparel,
@@ -57,9 +72,7 @@ namespace UniqueEquipmentTraits.Core.Armor
             apparel.TryGetQuality(out quality);
 
             float reduction =
-                quality == QualityCategory.Legendary
-                    ? 0.80f
-                    : 0.60f;
+                GetDurabilityCostReduction(quality);
 
             int hpCost = Mathf.Max(
                 1,
@@ -69,7 +82,6 @@ namespace UniqueEquipmentTraits.Core.Armor
             DamageInfo armorDamage = new DamageInfo(
                 DamageDefOf.Deterioration,
                 hpCost);
-
 
             string armorName = apparel.LabelCap;
             int hpBefore = apparel.HitPoints;
@@ -81,9 +93,10 @@ namespace UniqueEquipmentTraits.Core.Armor
                 hpBefore - (apparel.Destroyed ? 0 : apparel.HitPoints));
 
             string description =
-    $"The aegis field of {armorName} absorbed " +
-    $"{damage:0.#} damage, sacrificing " +
-    $"{durabilityLost} points of armor integrity.";
+                "UET_Message_AegisAbsorption".Translate(
+                    armorName,
+                    damage.ToString("0.#"),
+                    durabilityLost);
 
             UETCombatLog.Record(
                 trait,
@@ -91,7 +104,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                 description);
 
             return true;
-
         }
     }
 }

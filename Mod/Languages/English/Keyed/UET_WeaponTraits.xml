@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- Crippling -->
+    <UET_Weapon_Crippling_Label>Crippling</UET_Weapon_Crippling_Label>
+	    <!-- Sundering -->
+    <UET_Weapon_Sundering_EffectStrengthDesc>Armor ignored on activation. Scales with weapon mass, reaching maximum strength at 15 kg.</UET_Weapon_Sundering_EffectStrengthDesc>
+	    <!-- Neurotoxic -->
+    <UET_Weapon_Neurotoxic_Label>Neurotoxic</UET_Weapon_Neurotoxic_Label>
+    <UET_Weapon_Neurotoxic_CapacityLabel>{0} — {1}</UET_Weapon_Neurotoxic_CapacityLabel>
+    <UET_Weapon_Neurotoxic_AffectedCapacity>Affected capacity: {0}</UET_Weapon_Neurotoxic_AffectedCapacity>
+    <UET_Weapon_Neurotoxic_CapacityReduction>Capacity reduction: {0}%</UET_Weapon_Neurotoxic_CapacityReduction>
+	    <!-- Nanite Disruptor -->
+    <UET_Weapon_NaniteDisruptor_Degradation>Nanite degradation:</UET_Weapon_NaniteDisruptor_Degradation>
+
+</LanguageData>

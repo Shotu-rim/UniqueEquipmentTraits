@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
 namespace UniqueEquipmentTraits.Core.Armor
@@ -102,8 +101,13 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             return ArmorTraitCategory.None;
         }
+
+        /// <summary>
+        /// Returns a stable category identifier used by persistent
+        /// armor trait state. Do not localize these values.
+        /// </summary>
         public static string GetDisplayCategory(
-    BodyPartRecord part)
+            BodyPartRecord part)
         {
             ArmorTraitCategory category = GetCategory(part);
 
@@ -138,6 +142,56 @@ namespace UniqueEquipmentTraits.Core.Armor
 
                 default:
                     return "Body";
+            }
+        }
+
+        /// <summary>
+        /// Converts a stored category identifier into a localized
+        /// display label without modifying persistent state.
+        /// </summary>
+        public static string GetLocalizedDisplayCategory(
+            string category)
+        {
+            if (string.IsNullOrEmpty(category))
+                return category;
+
+            switch (category)
+            {
+                case "Head":
+                    return "UET_Common_BodyCategoryHead".Translate();
+
+                case "Neck":
+                    return "UET_Common_BodyCategoryNeck".Translate();
+
+                case "Shoulder":
+                    return "UET_Common_BodyCategoryShoulder".Translate();
+
+                case "Shoulders":
+                    return "UET_Common_BodyCategoryShoulders".Translate();
+
+                case "Torso":
+                    return "UET_Common_BodyCategoryTorso".Translate();
+
+                case "Arms":
+                    return "UET_Common_BodyCategoryArms".Translate();
+
+                case "Hands":
+                    return "UET_Common_BodyCategoryHands".Translate();
+
+                case "Waist":
+                    return "UET_Common_BodyCategoryWaist".Translate();
+
+                case "Legs":
+                    return "UET_Common_BodyCategoryLegs".Translate();
+
+                case "Feet":
+                    return "UET_Common_BodyCategoryFeet".Translate();
+
+                case "Body":
+                    return "UET_Common_BodyCategoryBody".Translate();
+
+                default:
+                    return category;
             }
         }
 

@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UniqueEquipmentTraits.Effects;
 using Verse;
 
@@ -58,9 +57,9 @@ namespace UniqueEquipmentTraits.Core.Armor
                 return null;
             }
 
-            return "Overdrive: +" +
-                (overdrive.SpeedBonus * 100f).ToString("0.##") +
-                "%";
+            return "UET_Stat_ExplanationBonus".Translate(
+                "UET_Armor_Overdrive_Ability".Translate(),
+                (overdrive.SpeedBonus * 100f).ToString("0.##"));
         }
     }
 }

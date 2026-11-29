@@ -9,6 +9,10 @@ namespace UniqueEquipmentTraits.Core.Armor
     {
         private const int CooldownTicks = 300;
         private const float FireSize = 0.5f;
+        public static float GetFireSize()
+        {
+            return FireSize;
+        }
 
         public static float GetRange(QualityCategory quality)
         {

@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UniqueEquipmentTraits.Core;
 using UniqueEquipmentTraits.Effects;
 using Verse;
@@ -8,6 +7,22 @@ namespace UniqueEquipmentTraits.Core.Armor
 {
     public class ArmorTraitWorker_Riposte : ArmorTraitWorker
     {
+        public static float GetDisarmChance(
+            QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Masterwork:
+                    return 0.30f;
+
+                case QualityCategory.Legendary:
+                    return 0.40f;
+
+                default:
+                    return 0f;
+            }
+        }
+
         public override bool CanActivate(
             ArmorTraitActivationContext context)
         {
@@ -31,21 +46,10 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (!context.Apparel.TryGetQuality(out quality))
                 return;
 
-            float chance;
+            float chance = GetDisarmChance(quality);
 
-            switch (quality)
-            {
-                case QualityCategory.Masterwork:
-                    chance = 0.30f;
-                    break;
-
-                case QualityCategory.Legendary:
-                    chance = 0.40f;
-                    break;
-
-                default:
-                    return;
-            }
+            if (chance <= 0f)
+                return;
 
             if (!Rand.Chance(chance))
                 return;
@@ -60,14 +64,11 @@ namespace UniqueEquipmentTraits.Core.Armor
             }
 
             string description =
-                context.Defender.LabelShort +
-                "'s " +
-                context.Apparel.LabelShort +
-                " disarmed " +
-                context.Attacker.LabelShort +
-                ", knocking " +
-                dropped.LabelShort +
-                " to the ground.";
+                "UET_Message_RiposteDisarm".Translate(
+                    context.Defender.LabelShort,
+                    context.Apparel.LabelShort,
+                    context.Attacker.LabelShort,
+                    dropped.LabelShort);
 
             UETCombatLog.Record(
                 context.Trait,

@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Verse;
 using static Verse.DamageWorker;
@@ -106,11 +105,13 @@ namespace UniqueEquipmentTraits.Effects
             if (partsAffected > 0)
             {
                 context.Report(
-                    $"{context.Attacker.LabelShort} inflicted frostbite on " +
-                    $"{victim.LabelShort}, affecting {partsAffected} " +
-                    $"body part(s) for {totalDamageDealt:F1} total damage " +
-                    $"({frostbiteDamage:F1} base damage per part): " +
-                    $"{string.Join(", ", affectedParts)}.");
+                    "UET_Message_GlacialFrostbite".Translate(
+                        context.Attacker.LabelShort,
+                        victim.LabelShort,
+                        partsAffected,
+                        totalDamageDealt.ToString("F1"),
+                        frostbiteDamage.ToString("F1"),
+                        string.Join(", ", affectedParts)));
             }
         }
     }

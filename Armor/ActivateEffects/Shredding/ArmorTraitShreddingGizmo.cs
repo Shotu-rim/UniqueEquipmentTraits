@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -19,27 +18,52 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             ArmorTraitState state = comp.State;
 
+            float range =
+                ArmorTraitShreddingUtility.GetRange(quality);
+
+            float bleedingMultiplier =
+                ArmorTraitShreddingUtility.GetBleedingMultiplier(
+                    quality);
+
+            int cooldownTicks =
+                ArmorTraitShreddingUtility.GetCooldownTicks();
+
+            string abilityLabel =
+                "UET_Armor_Shredding_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Shredding",
-                defaultDesc =
-                    "Amplifies bleeding from the target's " +
-                    "currently bleeding injuries.\n\n" +
-                    "Masterwork: x1.75 bleeding.\n" +
-                    "Legendary: x2.25 bleeding.\n\n" +
-                    "Repeated applications stack multiplicatively.",
+                defaultLabel = abilityLabel,
+
                 icon = ContentFinder<Texture2D>.Get(
-                    "UI/Commands/UET_Shredding",
-                    false)
+                    "UI/Commands/UET_Shredding"),
+
+                defaultDesc =
+                    "UET_Armor_Shredding_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Stat_BleedingMultiplier".Translate(
+                        bleedingMultiplier.ToString("0.##"))
+                    + "\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0.##"))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(cooldownTicks))
+                    + "\n\n" +
+
+                    "UET_Armor_Shredding_Stacking".Translate()
+                    + "\n" +
+
+                    "UET_Armor_Shredding_Duration".Translate()
             };
 
             command.action = delegate
             {
                 if (pawn == null || state == null)
                     return;
-
-                float range =
-                    ArmorTraitMedicUtility.GetRange(quality);
 
                 TargetingParameters targeting =
                     new TargetingParameters
@@ -74,7 +98,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                         if (targetPawn == null)
                             return;
 
-
                         if (apparel == null ||
                             apparel.Wearer != pawn ||
                             !ArmorTraitShreddingUtility.CanApply(
@@ -102,7 +125,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                             apparel,
                             trait,
                             targetPawn);
-
                     },
 
                     // Range indicator
@@ -113,6 +135,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                             GenDraw.DrawRadiusRing(
                                 pawn.Position,
                                 range);
+
                             ArmorTraitTargetingUtility.DrawHoveredTarget();
                         }
                     },
@@ -142,7 +165,8 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "The wearer cannot use Shredding.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
 
                 return command;
             }
@@ -152,7 +176,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No Shredding charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
 
                 return command;
             }
@@ -161,7 +185,9 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Shredding is on cooldown.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
 
                 return command;
             }

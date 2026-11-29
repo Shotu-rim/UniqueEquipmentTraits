@@ -99,15 +99,14 @@ namespace UniqueEquipmentTraits.Core.Armor
                 if (comp.Traits[0].defName ==
                     "UET_NeuralDeafness")
                 {
-                    abilityName = "Silence";
+                    abilityName =
+                        "UET_Armor_Silence_Ability".Translate();
                 }
 
                 Messages.Message(
-                    "UET: " +
-                    pawn.LabelShort +
-                    " used " +
-                    abilityName +
-                    ".",
+                    "UET_Message_ArmorAbilityUsed".Translate(
+                        pawn.LabelShort,
+                        abilityName),
                     MessageTypeDefOf.NeutralEvent,
                     false);
             };

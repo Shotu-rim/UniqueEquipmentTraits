@@ -29,6 +29,10 @@ namespace UniqueEquipmentTraits.Core.Armor
         {
             return CooldownTicks;
         }
+        public static int GetGasAmount()
+        {
+            return GasAmount;
+        }
 
         public static int GetGoodwillPenalty(
             QualityCategory quality)

@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -29,15 +28,21 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Jump",
+                defaultLabel =
+                    "UET_Armor_Skybound_Ability".Translate(),
+
                 icon = jumpIcon,
 
                 defaultDesc =
-                    "Jump to a selected location.\n\n" +
-                    "Range: " + range.ToString("0.#") + " cells\n" +
-                    "Cooldown: " +
-                    (cooldownTicks / 60f).ToString("0.#") +
-                    " seconds",
+                    "UET_Armor_Skybound_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0.#"))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(cooldownTicks)),
 
                 action = delegate
                 {
@@ -74,7 +79,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 return;
                             }
 
-
                             if (!target.IsValid ||
                                 !JumpUtility.ValidJumpTarget(
                                     caster,
@@ -95,7 +99,8 @@ namespace UniqueEquipmentTraits.Core.Armor
 
                             if (trait == null)
                             {
-                                Log.Error("[UET] Missing ArmorTraitDef: UET_Skybound");
+                                Log.Error(
+                                    "[UET] Missing ArmorTraitDef: UET_Skybound");
                                 return;
                             }
 
@@ -104,7 +109,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 target.Cell);
-
                         },
                         delegate
                         {
@@ -114,6 +118,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     caster.Position,
                                     range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -138,13 +143,10 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             if (state.IsOnCooldown)
             {
-                float remaining =
-                    state.RemainingCooldownTicks / 60f;
-
                 command.Disable(
-                    "Cooldown: " +
-                    remaining.ToString("0.#") +
-                    " seconds remaining.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
 
             return command;

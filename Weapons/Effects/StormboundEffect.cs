@@ -1,5 +1,4 @@
-﻿
-using UniqueEquipmentTraits.Core;
+﻿using UniqueEquipmentTraits.Core;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -37,12 +36,11 @@ namespace UniqueEquipmentTraits.Effects
                 stunTicks
             );
 
-
             context.Report(
-                $"{context.Attacker.LabelShort}'s Stormbound discharged an EMP pulse " +
-                $"into {victim.LabelShort}, attempting to stun the target " +
-                $"for {stunTicks / 60f:F2} seconds before EMP resistance and adaptation.");
-
+                "UET_Message_StormboundStun".Translate(
+                    context.Attacker.LabelShort,
+                    victim.LabelShort,
+                    UETTimeUtility.FormatTicks(stunTicks)));
         }
     }
 }

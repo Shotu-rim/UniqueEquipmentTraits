@@ -1,13 +1,15 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Verse;
 
 namespace UniqueEquipmentTraits.Core.Armor.Naming
 {
     /// <summary>
-    /// Generates randomized names for unique armor using weighted patterns.
-    /// Combines armor labels, materials, trait vocabulary, and fictional owners.
-    /// Other mods can call Generate() to create names for compatible UET armor.
+    /// Generates randomized names for unique armor using weighted
+    /// localized patterns.
+    /// Combines armor labels, materials, trait vocabulary,
+    /// and fictional owners.
+    /// Other mods can call Generate() to create names
+    /// for compatible UET armor.
     /// </summary>
     public static class ArmorNameGenerator
     {
@@ -83,18 +85,26 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
             if (!string.IsNullOrWhiteSpace(adjective))
             {
                 traitPatterns.Add(new NamePattern(
-                    24f, adjective + " " + item));
+                    24f,
+                    "UET_Naming_Pattern_TraitAdjective"
+                        .Translate(adjective, item)
+                        .ToString()));
 
                 // 7. The [traitAdj] [thingLabel]
                 traitPatterns.Add(new NamePattern(
-                    8f, "The " + adjective + " " + item));
+                    8f,
+                    "UET_Naming_Pattern_DefiniteAdjective"
+                        .Translate(adjective, item)
+                        .ToString()));
 
                 // 5. [pawn]'s [traitAdj] [thingLabel]
                 if (!string.IsNullOrWhiteSpace(owner))
                 {
                     traitPatterns.Add(new NamePattern(
                         12f,
-                        owner + " " + adjective + " " + item));
+                        "UET_Naming_Pattern_OwnerAdjective"
+                            .Translate(owner, adjective, item)
+                            .ToString()));
                 }
             }
 
@@ -102,7 +112,10 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
             if (!string.IsNullOrWhiteSpace(concept))
             {
                 traitPatterns.Add(new NamePattern(
-                    20.8f, item + " of " + concept));
+                    20.8f,
+                    "UET_Naming_Pattern_TraitConcept"
+                        .Translate(item, concept)
+                        .ToString()));
 
                 // 3. [material] [thingLabel]
                 //    of [traitConcept]
@@ -110,8 +123,9 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
                 {
                     traitPatterns.Add(new NamePattern(
                         6f,
-                        material + " " + item +
-                        " of " + concept));
+                        "UET_Naming_Pattern_MaterialConcept"
+                            .Translate(material, item, concept)
+                            .ToString()));
                 }
 
                 // 6. [pawn]'s [material] [thingLabel]
@@ -121,8 +135,13 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
                 {
                     traitPatterns.Add(new NamePattern(
                         10f,
-                        owner + " " + material + " " +
-                        item + " of " + concept));
+                        "UET_Naming_Pattern_OwnerMaterialConcept"
+                            .Translate(
+                                owner,
+                                material,
+                                item,
+                                concept)
+                            .ToString()));
                 }
             }
 
@@ -132,20 +151,29 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
             if (!string.IsNullOrWhiteSpace(owner))
             {
                 neutralPatterns.Add(new NamePattern(
-                    45f, owner + " " + item));
+                    45f,
+                    "UET_Naming_Pattern_OwnerItem"
+                        .Translate(owner, item)
+                        .ToString()));
             }
 
             if (!string.IsNullOrWhiteSpace(neutral))
             {
                 // 8. The [neutralNoun]
                 neutralPatterns.Add(new NamePattern(
-                    32f, "The " + neutral));
+                    32f,
+                    "UET_Naming_Pattern_DefiniteNeutral"
+                        .Translate(neutral)
+                        .ToString()));
 
                 // 9. [pawn]'s [neutralNoun]
                 if (!string.IsNullOrWhiteSpace(owner))
                 {
                     neutralPatterns.Add(new NamePattern(
-                        23f, owner + " " + neutral));
+                        23f,
+                        "UET_Naming_Pattern_OwnerNeutral"
+                            .Translate(owner, neutral)
+                            .ToString()));
                 }
             }
 

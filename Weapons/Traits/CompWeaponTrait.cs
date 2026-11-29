@@ -496,7 +496,6 @@ namespace UniqueEquipmentTraits.Traits
             if (qualityComp == null)
                 yield break;
 
-
             float activationChance =
                 WeaponTraitQuality.GetActivationChance(
                     qualityComp.Quality);
@@ -521,7 +520,7 @@ namespace UniqueEquipmentTraits.Traits
                             qualityComp.Quality) * 2f);
             }
             else if (trait.defName == "UET_NaniteDisruptor" ||
-                    trait.defName == "UET_Sundering")
+                     trait.defName == "UET_Sundering")
             {
                 switch (qualityComp.Quality)
                 {
@@ -537,9 +536,9 @@ namespace UniqueEquipmentTraits.Traits
 
             yield return new StatDrawEntry(
                 StatCategoryDefOf.BasicsImportant,
-                "Activation chance",
+                "UET_ActivationChance".Translate(),
                 activationChance.ToString("P0"),
-                "Chance for this weapon trait to activate.",
+                "UET_ActivationChanceDesc".Translate(),
                 99996
             );
 
@@ -560,14 +559,12 @@ namespace UniqueEquipmentTraits.Traits
 
                 yield return new StatDrawEntry(
                     StatCategoryDefOf.BasicsImportant,
-                    "Effect strength",
+                    "UET_EffectStrength".Translate(),
                     effectStrength.ToString(
                         isSundering ? "P1" : "P0"),
                     isSundering
-                        ? "Percentage of the target's armor ignored " +
-                          "when Sundering activates. Scales with weapon " +
-                          "mass, reaching maximum strength at 15 kg."
-                        : "Strength of this weapon trait's effect.",
+                        ? "UET_Weapon_Sundering_EffectStrengthDesc".Translate()
+                        : "UET_EffectStrengthDesc".Translate(),
                     99995
                 );
             }

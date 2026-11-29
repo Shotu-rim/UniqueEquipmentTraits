@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!-- Armor ability messages -->
+    <UET_Message_ArmorAbilityUsed>UET: {0} used {1}.</UET_Message_ArmorAbilityUsed>
+	    <!-- Unique crafting messages -->
+    <UET_Message_CraftedUniqueArmor>{0} has crafted a unique piece of armor imbued with extraordinary power.</UET_Message_CraftedUniqueArmor>
+    <UET_Message_CraftedPrismaticWeapon>{0} has achieved the impossible, forging a weapon that defies all known science!</UET_Message_CraftedPrismaticWeapon>
+    <UET_Message_CraftedUniqueWeapon>{0} has transcended the limits of craftsmanship, forging a weapon imbued with extraordinary power.</UET_Message_CraftedUniqueWeapon>
+    <!-- Combat log -->
+    <UET_Message_WeaponTraitActivated>{0} activated: {1} → {2}. {3}</UET_Message_WeaponTraitActivated>
+	    <!-- Aegis -->
+    <UET_Message_AegisAbsorption>The aegis field of {0} absorbed {1} damage, sacrificing {2} points of armor integrity.</UET_Message_AegisAbsorption>
+    <!-- Hawkeye -->
+    <UET_Message_HawkeyeCriticalHit>{0} spotted an opening in {1}'s defenses and delivered a devastating strike dealing additional {2} damage.</UET_Message_HawkeyeCriticalHit>
+	    <!-- Riposte -->
+    <UET_Message_RiposteDisarm>{0}'s {1} disarmed {2}, knocking {3} to the ground.</UET_Message_RiposteDisarm>
+	    <!-- Shock -->
+<UET_Message_ShockStun>{0}'s {1} releases a powerful electrical discharge, stunning {2} for {3}.</UET_Message_ShockStun>
+	    <!-- Thermal Vent -->
+    <UET_Message_ThermalVentSingle>{0}'s {1} releases a violent burst of superheated air, scorching {2} nearby creature.</UET_Message_ThermalVentSingle>
+    <UET_Message_ThermalVentMultiple>{0}'s {1} releases a violent burst of superheated air, scorching {2} nearby creatures.</UET_Message_ThermalVentMultiple>
+	    <!-- Thorns -->
+    <UET_Message_ThornsReflection>{0}'s {1} unleashes a vicious counterstrike of razor-sharp microspines, inflicting {2} damage on {3}.</UET_Message_ThornsReflection>
+    <!-- Bloodseeker -->
+    <UET_Message_BloodseekerHeal>{0}'s Bloodseeker feasted on {1}'s wounds, restoring {2} HP.</UET_Message_BloodseekerHeal>
+	    <!-- Concussive -->
+    <UET_Message_ConcussiveStun>{0} delivered a concussive blow to {1}, attempting to stun them for {2}.</UET_Message_ConcussiveStun>
+	    <!-- Corrosive -->
+    <UET_Message_CorrosiveMechanoidDamage>{0} inflicted corrosive damage on {1}'s chassis, dealing {2} damage.</UET_Message_CorrosiveMechanoidDamage>
+    <UET_Message_CorrosiveEquipmentDamage>{0} corroded {1}'s {2}, dealing {3} durability damage ({4} → {5} HP).</UET_Message_CorrosiveEquipmentDamage>
+	    <!-- Crippling -->
+    <UET_Message_CripplingSlowdown>{0} slowed {1}, reducing their movement speed by {2} for {3} (target mass: {4} kg).</UET_Message_CripplingSlowdown>
+    <UET_Message_CripplingReplaced>The previous effect was replaced.</UET_Message_CripplingReplaced>
+	    <!-- Disarming -->
+    <UET_Message_DisarmingDisarm>{0} disarmed {1}, knocking {2} to the ground.</UET_Message_DisarmingDisarm>
+	    <!-- Disruptive -->
+    <UET_Message_DisruptiveNeuralHeat>{0} disrupted {1}'s psychic abilities, generating {2} neural heat ({3} → {4}).</UET_Message_DisruptiveNeuralHeat>
+	    <!-- Fracturing -->
+    <UET_Message_FracturingShattered>{0} shattered {1}'s {2}.</UET_Message_FracturingShattered>
+    <UET_Message_FracturingDamage>{0} fractured {1}'s {2}, dealing {3} additional damage.</UET_Message_FracturingDamage>
+    <UET_Message_FracturingImplantDestroyed>{0} destroyed {1}'s {2} ({3}).</UET_Message_FracturingImplantDestroyed>
+	    <!-- Glacial -->
+    <UET_Message_GlacialFrostbite>{0} inflicted frostbite on {1}, affecting {2} body part(s) for {3} total damage ({4} base damage per part): {5}.</UET_Message_GlacialFrostbite>
+	    <!-- Infernal -->
+    <UET_Message_InfernalBurns>{0} inflicted burns on {1}, affecting {2} body part(s) for {3} total damage ({4} base damage per part): {5}.</UET_Message_InfernalBurns>
+	    <!-- Mindflow -->
+    <UET_Message_MindflowHeatReduction>{0} activated Mindflow, reducing Neural Heat by {1} ({2} → {3}).</UET_Message_MindflowHeatReduction>
+	    <!-- Nanite Disruptor -->
+    <UET_Message_NaniteDisruption>{0} released disruptive nanites into {1}, degrading {2} {3} by a total of {4} percentage points: {5}.</UET_Message_NaniteDisruption>
+    <UET_Message_NaniteDisruptionPart>{0}: +{1} pp (total: {2}%)</UET_Message_NaniteDisruptionPart>
+    <UET_Message_NaniteDisruptionMechanical>mechanical components</UET_Message_NaniteDisruptionMechanical>
+    <UET_Message_NaniteDisruptionImplants>implants</UET_Message_NaniteDisruptionImplants>
+	    <!-- Neurotoxic -->
+    <UET_Message_NeurotoxicSingle>{0} poisoned {1} with a neurotoxin, impairing {2} capacity by a total of {3} percentage points.</UET_Message_NeurotoxicSingle>
+    <UET_Message_NeurotoxicMultiple>{0} poisoned {1} with a neurotoxin, impairing {2} capacities by a total of {3} percentage points.</UET_Message_NeurotoxicMultiple>
+	    <!-- Precise -->
+    <UET_Message_PreciseDamage>{0} struck {1} with exceptional precision, dealing {2} additional damage ({3}).</UET_Message_PreciseDamage>
+    <UET_Message_PrecisePartDamage>{0}: +{1}</UET_Message_PrecisePartDamage>
+	    <!-- Serrated -->
+    <UET_Message_SerratedBleeding>{0} inflicted additional bleeding on {1} with a serrated strike, increasing the bleeding rate by {2}/day. Bleeding before the attack: {3}/day; bleeding caused by the attack: +{4}/day; total bleeding: {5}/day.</UET_Message_SerratedBleeding>
+	    <!-- Stormbound -->
+    <UET_Message_StormboundStun>{0}'s Stormbound discharged an EMP pulse into {1}, attempting to stun the target for {2} before EMP resistance and adaptation.</UET_Message_StormboundStun>
+	    <!-- Sundering -->
+    <UET_Message_SunderingArmorPiercing>{0}'s weapon tears through {1}'s defenses, ignoring {2} of their armor.</UET_Message_SunderingArmorPiercing>
+	    <!-- Toxic -->
+    <UET_Message_ToxicBuildup>{0}'s Toxic infused {1} with a toxic substance, increasing toxic buildup by {2} (from {3} to {4}).</UET_Message_ToxicBuildup>
+	    <!-- Hemocatalyst -->
+    <UET_Message_HemocatalystFocusRestore>hemocatalytic conduits convert the trauma of incoming injuries into psychic energy, restoring {0}% psyfocus</UET_Message_HemocatalystFocusRestore>
+	    <!-- Hemostasis -->
+    <UET_Message_HemostasisFailed>Medical nanobots attempted to activate, but failed to seal the bleeding.</UET_Message_HemostasisFailed>
+    <UET_Message_HemostasisSuccess>Medical nanobots successfully sealed bleeding in the {0}.</UET_Message_HemostasisSuccess>
+    <UET_Message_HemostasisNoWound>Medical nanobots activated, but no eligible bleeding wound was found.</UET_Message_HemostasisNoWound>
+	
+
+
+</LanguageData>

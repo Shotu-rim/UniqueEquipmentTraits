@@ -1,4 +1,4 @@
-﻿
+﻿using UniqueEquipmentTraits.Core;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -12,9 +12,9 @@ namespace UniqueEquipmentTraits.Effects
         {
             get
             {
-                float seconds = TicksRemaining / 60f;
-
-                return $"{Slowdown:P0}, {seconds:0.0} s";
+                return "UET_Common_EffectStrengthAndTime".Translate(
+                    Slowdown.ToString("P0"),
+                    UETTimeUtility.FormatTicks(TicksRemaining));
             }
         }
 

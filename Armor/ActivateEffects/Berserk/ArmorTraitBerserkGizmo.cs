@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -7,7 +6,8 @@ namespace UniqueEquipmentTraits.Core.Armor
 {
     public static class ArmorTraitBerserkGizmo
     {
-        private const float Range = 19.9f;
+        private static float Range =>
+            ArmorTraitBerserkUtility.GetRange();
 
         public static Gizmo Create(
             CompArmorTraits comp,
@@ -29,21 +29,31 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Berserk",
+                defaultLabel =
+                    "UET_Armor_Berserk_Ability".Translate(),
+
                 icon = icon,
 
                 defaultDesc =
-                    "Forces a target into a berserk mental state.\n\n" +
-                    "Base duration: " +
-                    (quality == QualityCategory.Legendary
-                        ? "30"
-                        : "20") +
-                    " seconds\n" +
-                    "Duration scales with target psychic sensitivity " +
-                    "(maximum 200%).\n" +
-                    "Range: " + Range.ToString("0.#") + " cells\n" +
-                    "Charges: " + state.Charges + "/" +
-                    state.MaxCharges,
+                    "UET_Armor_Berserk_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Armor_Berserk_BaseDuration".Translate(
+                        quality == QualityCategory.Legendary
+                            ? 30
+                            : 20)
+                    + "\n" +
+
+                    "UET_Armor_Berserk_Scaling".Translate(200)
+                    + "\n" +
+
+                    "UET_Common_Range".Translate(
+                        Range.ToString("0.#"))
+                    + "\n" +
+
+                    "UET_Common_CurrentCharges".Translate(
+                        state.Charges,
+                        state.MaxCharges),
 
                 action = delegate
                 {
@@ -87,7 +97,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 return;
                             }
 
-
                             if (!ArmorTraitBerserkUtility.CanTarget(
                                     caster,
                                     targetPawn,
@@ -112,7 +121,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 targetPawn);
-
                         },
                         delegate
                         {
@@ -122,6 +130,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     caster.Position,
                                     Range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -146,7 +155,8 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             if (state.Charges <= 0)
             {
-                command.Disable("No charges available.");
+                command.Disable(
+                    "UET_Common_NoChargesAvailable".Translate());
             }
 
             return command;

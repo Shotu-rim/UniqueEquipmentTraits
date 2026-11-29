@@ -13,6 +13,10 @@ namespace UniqueEquipmentTraits.Core.Armor
         {
             return Range;
         }
+        public static int GetDurationTicks()
+        {
+            return DurationTicks;
+        }
 
         public static bool CanActivate(
             Pawn caster,

@@ -1,5 +1,4 @@
-﻿
-using UnityEngine;
+﻿using UnityEngine;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -62,17 +61,14 @@ namespace UniqueEquipmentTraits.Effects
                 victim.health.AddHediff(hediff);
             }
 
-
-
             context.Report(
-                $"{context.Attacker.LabelShort} inflicted additional bleeding on " +
-                $"{context.Victim.LabelShort} with a serrated strike, " +
-                $"increasing the bleeding rate by {bonus:P1}/day. " +
-                $"Bleeding before the attack: {context.BleedingBeforeAttack:P1}/day; " +
-                $"bleeding caused by the attack: +{newBleeding:P1}/day; " +
-                $"total bleeding: {victim.health.hediffSet.BleedRateTotal:P1}/day.");
-
-
+                "UET_Message_SerratedBleeding".Translate(
+                    context.Attacker.LabelShort,
+                    context.Victim.LabelShort,
+                    bonus.ToString("P1"),
+                    context.BleedingBeforeAttack.ToString("P1"),
+                    newBleeding.ToString("P1"),
+                    victim.health.hediffSet.BleedRateTotal.ToString("P1")));
         }
     }
 }

@@ -12,6 +12,42 @@ namespace UniqueEquipmentTraits.Core.Armor
     internal static class HemostasisUtility
     {
         private const float ThresholdInterval = 0.5f;
+        public static float GetThresholdInterval()
+        {
+            return ThresholdInterval;
+        }
+
+        public static float GetBaseActivationChance(
+            QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Masterwork:
+                    return 0.15f;
+
+                case QualityCategory.Legendary:
+                    return 0.20f;
+
+                default:
+                    return 0f;
+            }
+        }
+
+        public static float GetChancePerThreshold(
+            QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Masterwork:
+                    return 0.03f;
+
+                case QualityCategory.Legendary:
+                    return 0.05f;
+
+                default:
+                    return 0f;
+            }
+        }
 
         public static int GetThreshold(float bleedRate)
         {
@@ -36,23 +72,12 @@ namespace UniqueEquipmentTraits.Core.Armor
         {
             int multiplier = GetThreshold(bleedRate);
 
-            float chance;
-
-            switch (quality)
-            {
-                case QualityCategory.Masterwork:
-                    chance = 0.15f + 0.03f * multiplier;
-                    break;
-
-                case QualityCategory.Legendary:
-                    chance = 0.20f + 0.05f * multiplier;
-                    break;
-
-                default:
-                    return 0f;
-            }
+            float chance =
+                GetBaseActivationChance(quality) +
+                GetChancePerThreshold(quality) * multiplier;
 
             return Mathf.Clamp01(chance);
         }
+
     }
 }

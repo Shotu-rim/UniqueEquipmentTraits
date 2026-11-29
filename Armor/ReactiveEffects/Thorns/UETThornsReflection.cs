@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using UniqueEquipmentTraits.Effects;
@@ -116,22 +115,18 @@ namespace UniqueEquipmentTraits.Core.Armor
 
                 if (damageDealt > 0f)
                 {
-
                     string description =
-                        defender.LabelShort + "'s " +
-                        context.Apparel.LabelShort +
-                        " unleashes a vicious counterstrike of razor-sharp microspines, " +
-                        "inflicting " +
-                        damageDealt.ToString("0.#") +
-                        " damage on " +
-                        attacker.LabelShort + ".";
+                        "UET_Message_ThornsReflection".Translate(
+                            defender.LabelShort,
+                            context.Apparel.LabelShort,
+                            damageDealt.ToString("0.#"),
+                            attacker.LabelShort);
 
                     UETCombatLog.Record(
                         context.Trait,
                         defender,
                         description,
                         attacker);
-
                 }
             }
             finally

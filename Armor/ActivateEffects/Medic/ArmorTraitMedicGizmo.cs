@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -27,20 +26,30 @@ namespace UniqueEquipmentTraits.Core.Armor
             float healingPool =
                 ArmorTraitMedicUtility.GetHealingPool(quality);
 
+            string abilityLabel =
+                "UET_Armor_Medic_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Medic",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Releases medical nanites to repair injuries " +
-                    "on a selected pawn." +
-                    "\n\nHealing pool: " +
-                    healingPool.ToString("0") + " HP" +
-                    "\nRange: " +
-                    range.ToString("0") + " cells" +
-                    "\nMaximum charges: " +
-                    (quality == QualityCategory.Legendary ? "2" : "1") +
-                    "\nUnused healing capacity is lost.",
+                    "UET_Armor_Medic_GizmoDesc".Translate()
+                    + "\n\n" +
+
+                    "UET_Armor_Medic_HealingPool".Translate(
+                        healingPool.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_MaxCharges".Translate(
+                        state.MaxCharges)
+                    + "\n" +
+
+                    "UET_Armor_Medic_UnusedHealing".Translate(),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_Medic",
@@ -75,7 +84,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                             if (targetPawn == null)
                                 return;
 
-
                             if (apparel == null ||
                                 apparel.Wearer != pawn ||
                                 !ArmorTraitMedicUtility.CanHeal(
@@ -103,7 +111,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 targetPawn);
-
                         },
 
                         // Range indicator
@@ -114,6 +121,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     pawn.Position,
                                     range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -143,17 +151,19 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate Medic.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Medic is on cooldown.");
+                    "UET_Common_AbilityOnCooldown".Translate(
+                        abilityLabel));
             }
 
             return command;

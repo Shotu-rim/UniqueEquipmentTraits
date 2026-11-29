@@ -1,4 +1,6 @@
-﻿namespace UniqueEquipmentTraits.Effects
+﻿using Verse;
+
+namespace UniqueEquipmentTraits.Effects
 {
     public class NeurotoxicEffect : UETEffect
     {
@@ -28,18 +30,27 @@
             }
 
             string attacker =
-                context.Attacker?.LabelShort ?? "Unknown attacker";
+                context.Attacker != null
+                    ? context.Attacker.LabelShort.ToString()
+                    : "UET_Common_UnknownAttacker"
+                        .Translate().ToString();
 
             string victim = context.Victim.LabelShort;
 
             float appliedPercent =
                 appliedWeakening * 100f;
 
+            string messageKey =
+                affectedCapacities == 1
+                    ? "UET_Message_NeurotoxicSingle"
+                    : "UET_Message_NeurotoxicMultiple";
+
             context.Report(
-                $"{attacker} poisoned {victim} with a neurotoxin, " +
-                $"impairing {affectedCapacities} " +
-                $"{(affectedCapacities == 1 ? "capacity" : "capacities")} " +
-                $"by a total of {appliedPercent:F1} percentage points.");
+                messageKey.Translate(
+                    attacker,
+                    victim,
+                    affectedCapacities,
+                    appliedPercent.ToString("F1")));
         }
     }
 }

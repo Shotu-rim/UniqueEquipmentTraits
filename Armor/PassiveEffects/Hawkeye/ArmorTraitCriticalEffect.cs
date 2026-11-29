@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using System.Collections.Generic;
 using UniqueEquipmentTraits.Core;
 using UniqueEquipmentTraits.Effects;
@@ -102,20 +101,18 @@ namespace UniqueEquipmentTraits.Core.Armor
 
                 totalBonus += bonusDamage;
             }
+
             ArmorTraitDef hawkeye =
                 DefDatabase<ArmorTraitDef>.GetNamedSilentFail(
-                "UET_Hawkeye");
-
+                    "UET_Hawkeye");
 
             if (totalBonus > 0f && hawkeye != null)
             {
                 string description =
-                    context.Attacker.LabelShort +
-                    " spotted an opening in " +
-                    victim.LabelShort +
-                    "'s defenses and delivered a devastating strike " +
-                    "dealing additional " + totalBonus.ToString("0.##") +
-                    " damage.";
+                    "UET_Message_HawkeyeCriticalHit".Translate(
+                        context.Attacker.LabelShort,
+                        victim.LabelShort,
+                        totalBonus.ToString("0.##"));
 
                 UETCombatLog.Record(
                     hawkeye,
@@ -123,7 +120,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                     description,
                     victim);
             }
-                               
-            }
         }
     }
+}

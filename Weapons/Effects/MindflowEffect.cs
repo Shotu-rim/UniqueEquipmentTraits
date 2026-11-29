@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -9,7 +8,6 @@ namespace UniqueEquipmentTraits.Effects
     {
         public override void Apply(UETEffectContext context)
         {
-
             if (!ModsConfig.RoyaltyActive)
                 return;
 
@@ -70,11 +68,11 @@ namespace UniqueEquipmentTraits.Effects
             if (actualReduction > 0f)
             {
                 context.Report(
-                    $"{attacker.LabelShort} activated Mindflow, " +
-                    $"reducing Neural Heat by " +
-                    $"{actualReduction:F1} " +
-                    $"({currentHeat:F1} → " +
-                    $"{tracker.EntropyValue:F1}).");
+                    "UET_Message_MindflowHeatReduction".Translate(
+                        attacker.LabelShort,
+                        actualReduction.ToString("F1"),
+                        currentHeat.ToString("F1"),
+                        tracker.EntropyValue.ToString("F1")));
             }
         }
     }

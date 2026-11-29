@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UniqueEquipmentTraits.Effects;
 using Verse;
 
@@ -8,6 +7,12 @@ namespace UniqueEquipmentTraits.Core.Armor
     public class ArmorTraitWorker_Hemocatalyst
         : ArmorTraitWorker
     {
+        public static float GetActivationChance(
+            QualityCategory quality)
+        {
+            return WeaponTraitQuality.GetEffectStrength(quality) * 2f;
+        }
+
         public override bool CanActivate(
             ArmorTraitActivationContext context)
         {
@@ -29,10 +34,7 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (!context.Apparel.TryGetQuality(out quality))
                 return 0f;
 
-            float strength =
-                WeaponTraitQuality.GetEffectStrength(quality);
-
-            return strength * 2f;
+            return GetActivationChance(quality);
         }
 
         public override bool TryActivate(
@@ -65,10 +67,8 @@ namespace UniqueEquipmentTraits.Core.Armor
             UETCombatLog.Record(
                 context.Trait,
                 context.Defender,
-                "hemocatalytic conduits convert the trauma of incoming injuries " +
-                "into psychic energy, restoring " +
-                (restored * 100f).ToString("0.#") +
-                "% psyfocus",
+                "UET_Message_HemocatalystFocusRestore".Translate(
+                    (restored * 100f).ToString("0.#")),
                 context.Attacker);
 
             return true;

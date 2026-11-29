@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using Verse;
@@ -147,13 +146,19 @@ namespace UniqueEquipmentTraits.Effects
                 if (hediffSet.PartIsMissing(part))
                 {
                     context.Report(
-                        $"{context.Attacker.LabelShort} shattered " +
-                        $"{victim.LabelShort}'s {part.Label}.");
+                        "UET_Message_FracturingShattered".Translate(
+                            context.Attacker.LabelShort,
+                            victim.LabelShort,
+                            part.Label));
                 }
                 else
                 {
                     context.Report(
-                        $"{context.Attacker.LabelShort} fractured {victim.LabelShort}'s {part.Label}, dealing {crackDamage:F1} additional damage.");
+                        "UET_Message_FracturingDamage".Translate(
+                            context.Attacker.LabelShort,
+                            victim.LabelShort,
+                            part.Label,
+                            crackDamage.ToString("F1")));
                 }
             }
 
@@ -168,10 +173,12 @@ namespace UniqueEquipmentTraits.Effects
                 if (hediffSet.PartIsMissing(replacementTarget))
                 {
                     context.Report(
-                        $"{context.Attacker.LabelShort} destroyed " +
-                        $"{victim.LabelShort}'s " +
-                        $"{replacementName ?? "replacement"} " +
-                        $"({replacementTarget.Label}).");
+                        "UET_Message_FracturingImplantDestroyed".Translate(
+                            context.Attacker.LabelShort,
+                            victim.LabelShort,
+                            replacementName ??
+                                "UET_Common_Replacement".Translate().ToString(),
+                            replacementTarget.Label));
                 }
             }
         }

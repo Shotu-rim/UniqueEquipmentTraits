@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- Trait headers -->
+	<UET_Common_ArmorTraits>Armor traits</UET_Common_ArmorTraits>
+	<UET_Common_WeaponTraits>Weapon traits</UET_Common_WeaponTraits>
+	<UET_Common_ArmorTraitsDesc>Unique traits that grant apparel special abilities or effects.</UET_Common_ArmorTraitsDesc>
+	<UET_Common_TraitList>{0}: {1}</UET_Common_TraitList>
+	<!-- Abilities -->
+	<UET_Common_Ability>Ability: {0}</UET_Common_Ability>
+	<UET_Common_Aftereffect>Aftereffect: {0}</UET_Common_Aftereffect>
+	<!-- Time -->
+	<UET_Common_DurationSeconds>Duration: {0} s</UET_Common_DurationSeconds>
+	<UET_Common_DurationHours>Duration: {0} in-game hours</UET_Common_DurationHours>
+	<UET_Common_CooldownSeconds>Cooldown: {0} s</UET_Common_CooldownSeconds>
+	<UET_Common_CooldownHours>Cooldown: {0} in-game hours</UET_Common_CooldownHours>
+	<!-- Charges -->
+	<UET_Common_MaxCharges>Max charges: {0}</UET_Common_MaxCharges>
+	<UET_Common_ChargeRegen>Charge regeneration: 1 per {0} in-game hours</UET_Common_ChargeRegen>
+	<UET_Common_ConsumesCharge>Consumes 1 charge per successful activation.</UET_Common_ConsumesCharge>
+	<UET_Common_ConsumesChargeOnAttempt>Consumes 1 charge per attempt, even on failure.</UET_Common_ConsumesChargeOnAttempt>
+	<UET_Common_NoChargeCost>Does not consume charges.</UET_Common_NoChargeCost>
+	<!-- Targeting -->
+	<UET_Common_Range>Range: {0} cells</UET_Common_Range>
+	<UET_Common_EffectRadius>Effect radius: {0} cells</UET_Common_EffectRadius>
+	<!-- Activation -->
+	<UET_Common_ActivationChance>Activation chance: {0}%</UET_Common_ActivationChance>
+	<UET_Common_RequiresInjury>Requires an actual injury to activate.</UET_Common_RequiresInjury>
+	<!-- Diplomacy -->
+	<UET_Common_GoodwillPenalty>Goodwill penalty: {0}</UET_Common_GoodwillPenalty>
+	<UET_Common_GoodwillPenaltyPerFaction>Goodwill penalty: {0} per affected neutral or allied faction</UET_Common_GoodwillPenaltyPerFaction>
+	<UET_Common_FriendlyFireYes>Friendly fire: Yes</UET_Common_FriendlyFireYes>
+	<UET_Common_GoodwillOncePerFaction>The goodwill penalty applies once per affected faction.</UET_Common_GoodwillOncePerFaction>
+	<!-- DLC requirements -->
+	<UET_Common_RequiresBiotech>Requires Biotech.</UET_Common_RequiresBiotech>
+	<!-- Gizmo charges -->
+	<UET_Common_CurrentCharges>Charges: {0}/{1}</UET_Common_CurrentCharges>
+	<UET_Common_ChargeRegenDays>Charge regeneration: {0} days</UET_Common_ChargeRegenDays>
+	<UET_Common_NoChargesConfigured>No charges configured.</UET_Common_NoChargesConfigured>
+	<UET_Common_RemainingCooldown>Ability is on cooldown: {0} s.</UET_Common_RemainingCooldown>
+	<UET_Common_CannotActivate>Cannot activate {0}.</UET_Common_CannotActivate>
+	<!-- Gizmo disabled reasons -->
+	<UET_Common_WearerCannotActivate>Wearer cannot activate {0}.</UET_Common_WearerCannotActivate>
+	<UET_Common_AbilityActive>{0} is active.</UET_Common_AbilityActive>
+	<UET_Common_AbilityOnCooldown>{0} is on cooldown.</UET_Common_AbilityOnCooldown>
+	<UET_Common_NoChargesAvailable>No charges available.</UET_Common_NoChargesAvailable>
+	<UET_Common_RemainingCooldownHours>Cooldown: {0} in-game hours remaining.</UET_Common_RemainingCooldownHours>
+	<!-- Hediff labels -->
+	<UET_Common_EffectStrengthAndDuration>{0}, {1} s</UET_Common_EffectStrengthAndDuration>
+	<!-- Effects panel -->
+	<UET_UI_Effects>Effects</UET_UI_Effects>
+	<UET_UI_StatusActive>Active</UET_UI_StatusActive>
+	<UET_UI_StatusActiveDuration>Active: {0}</UET_UI_StatusActiveDuration>
+	<UET_UI_StatusCooldown>Cooldown: {0}</UET_UI_StatusCooldown>
+	<UET_UI_StatusNoCharges>No charges</UET_UI_StatusNoCharges>
+	<UET_UI_StatusReady>Ready to activate</UET_UI_StatusReady>
+	<UET_UI_Equipment>Equipment:</UET_UI_Equipment>
+	<UET_UI_ProtectedBodyParts>Protected body parts:</UET_UI_ProtectedBodyParts>
+	<!-- Compact charge display -->
+	<UET_UI_ChargeCounter>{0}/{1}</UET_UI_ChargeCounter>
+	<UET_UI_ChargeCounterWithRegen>{0} ({1})</UET_UI_ChargeCounterWithRegen>
+	<!-- Compact time formatting -->
+	<UET_Common_TimeSeconds>{0} s</UET_Common_TimeSeconds>
+	<UET_Common_TimeMinutes>{0} m</UET_Common_TimeMinutes>
+	<UET_Common_TimeHours>{0} h</UET_Common_TimeHours>
+	<!-- Armor coverage categories -->
+	<UET_Common_BodyCategoryHead>Head</UET_Common_BodyCategoryHead>
+	<UET_Common_BodyCategoryNeck>Neck</UET_Common_BodyCategoryNeck>
+	<UET_Common_BodyCategoryShoulders>Shoulders</UET_Common_BodyCategoryShoulders>
+	<UET_Common_BodyCategoryTorso>Torso</UET_Common_BodyCategoryTorso>
+	<UET_Common_BodyCategoryArms>Arms</UET_Common_BodyCategoryArms>
+	<UET_Common_BodyCategoryHands>Hands</UET_Common_BodyCategoryHands>
+	<UET_Common_BodyCategoryWaist>Waist</UET_Common_BodyCategoryWaist>
+	<UET_Common_BodyCategoryLegs>Legs</UET_Common_BodyCategoryLegs>
+	<UET_Common_BodyCategoryFeet>Feet</UET_Common_BodyCategoryFeet>
+	<!-- In-game time formatting -->
+	<UET_Common_GameTimeSeconds>{0} s</UET_Common_GameTimeSeconds>
+	<UET_Common_GameTimeMinutes>{0} min</UET_Common_GameTimeMinutes>
+	<UET_Common_GameTimeHours>{0} h</UET_Common_GameTimeHours>
+	<UET_Common_GameTimeDays>{0} d</UET_Common_GameTimeDays>
+	<!-- Misc -->
+	<UET_Common_Unknown>Unknown</UET_Common_Unknown>
+	<UET_Common_Replacement>replacement</UET_Common_Replacement>
+	<UET_Common_UnknownAttacker>Unknown attacker</UET_Common_UnknownAttacker>
+	<UET_Common_BodyCategoryShoulder>Shoulder</UET_Common_BodyCategoryShoulder>
+	<UET_Common_BodyCategoryBody>Body</UET_Common_BodyCategoryBody>
+	<UET_Common_UnknownBodyPart>Unknown part</UET_Common_UnknownBodyPart>
+		<!-- Time/Skill -->
+	<UET_Common_Cooldown>Cooldown: {0}</UET_Common_Cooldown>
+<UET_Common_RemainingCooldownTime>Ability is on cooldown: {0} remaining.</UET_Common_RemainingCooldownTime>
+<UET_Common_Duration>Duration: {0}</UET_Common_Duration>
+<UET_Common_ChargeRegenTime>Charge regeneration: {0}</UET_Common_ChargeRegenTime>
+<UET_Common_EffectStrengthAndTime>{0}, {1}</UET_Common_EffectStrengthAndTime>
+</LanguageData>

@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -49,29 +48,36 @@ namespace UniqueEquipmentTraits.Core.Armor
             int cooldownTicks =
                 ArmorTraitTechnomancerUtility.GetCooldownTicks();
 
+            string abilityLabel =
+                "UET_Armor_Technomancer_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Mech Synch",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Emits a pulse that enhances Moving and " +
-                    "Manipulation for friendly mechanoids " +
-                    "controlled by a mechanitor.\n\n" +
-                    "Capacity bonus: +" +
-                    (bonus * 100f).ToString("0.##") +
-                    "%\n" +
-                    "Radius: " +
-                    radius.ToString("0.#") +
-                    " cells\n" +
-                    "Duration: " +
-                    (durationTicks / 60f).ToString("0.#") +
-                    " seconds\n" +
-                    "Cooldown: " +
-                    (cooldownTicks / 60f).ToString("0.#") +
-                    " seconds\n" +
-                    "Charges: " +
-                    state.Charges + "/" +
-                    state.MaxCharges,
+                    "UET_Armor_Technomancer_GizmoDesc".Translate()
+                    + "\n\n" +
+
+                    "UET_Stat_CapacityBonus".Translate(
+                        (bonus * 100f).ToString("0.##"))
+                    + "\n" +
+
+                    "UET_Common_EffectRadius".Translate(
+                        radius.ToString("0.#"))
+                    + "\n" +
+
+                    "UET_Common_Duration".Translate(
+                        UETTimeUtility.FormatTicks(durationTicks))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(cooldownTicks))
+                    + "\n" +
+
+                    "UET_Common_CurrentCharges".Translate(
+                        state.Charges,
+                        state.MaxCharges),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_Technomancer",
@@ -96,7 +102,8 @@ namespace UniqueEquipmentTraits.Core.Armor
 
                     if (trait == null)
                     {
-                        Log.Error("[UET] Missing ArmorTraitDef: UET_Technomancer");
+                        Log.Error(
+                            "[UET] Missing ArmorTraitDef: UET_Technomancer");
                         return;
                     }
 
@@ -105,26 +112,24 @@ namespace UniqueEquipmentTraits.Core.Armor
                         apparel,
                         trait);
                 }
-
             };
 
             if (state.MaxCharges <= 0)
             {
                 command.Disable(
-                    "No charges configured.");
+                    "UET_Common_NoChargesConfigured".Translate());
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Ability is on cooldown: " +
-                    (state.RemainingCooldownTicks / 60f)
-                        .ToString("0.#") +
-                    " seconds.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
             else if (!ArmorTraitTechnomancerUtility.CanActivate(
                 caster,
@@ -132,7 +137,8 @@ namespace UniqueEquipmentTraits.Core.Armor
                 state))
             {
                 command.Disable(
-                    "Cannot activate Technomancer.");
+                    "UET_Common_CannotActivate".Translate(
+                        abilityLabel));
             }
 
             return command;

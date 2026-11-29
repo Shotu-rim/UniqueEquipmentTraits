@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UniqueEquipmentTraits.Core;
 using UnityEngine;
 using Verse;
@@ -7,7 +6,6 @@ using CompWeaponTrait = UniqueEquipmentTraits.Traits.CompWeaponTrait;
 
 namespace UniqueEquipmentTraits.Effects
 {
-
     public class Hediff_FlurryActive : HediffWithComps
     {
         public override Color LabelColor => Color.green;
@@ -47,11 +45,11 @@ namespace UniqueEquipmentTraits.Effects
                     : FlurryEffect.DamageMultiplier(quality.Quality);
 
                 string details =
-                    "Melee attack speed: +" +
-                    (speedBonus * 100f).ToString("0") + "%\n" +
-                    "Melee damage: -" +
-                    ((1f - damageMultiplier) * 100f).ToString("0") + "%";
-
+                    "UET_Stat_MeleeAttackSpeed".Translate(
+                        (speedBonus * 100f).ToString("0"))
+                    + "\n" +
+                    "UET_Stat_MeleeDamagePenalty".Translate(
+                        ((1f - damageMultiplier) * 100f).ToString("0"));
 
                 return string.IsNullOrEmpty(original)
                     ? details
@@ -198,7 +196,6 @@ namespace UniqueEquipmentTraits.Effects
                 pawn.health.RemoveHediff(hediff);
         }
 
-
         internal static bool CanUseEffect(
             ThingWithComps weapon,
             Pawn pawn)
@@ -211,7 +208,5 @@ namespace UniqueEquipmentTraits.Effects
                    (HasFlurry(weapon) ||
                     PrismaticEffect.HasPrismatic(weapon));
         }
-
-
     }
 }

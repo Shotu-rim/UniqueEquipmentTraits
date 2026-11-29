@@ -1,12 +1,10 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 using CompWeaponTrait = UniqueEquipmentTraits.Traits.CompWeaponTrait;
 
 namespace UniqueEquipmentTraits.Effects
 {
-
     public class Hediff_TailwindActive : HediffWithComps
     {
         public override Color LabelColor => Color.green;
@@ -40,9 +38,8 @@ namespace UniqueEquipmentTraits.Effects
                 float dodgeBonus = comp.TailwindDodgeBonus();
 
                 string details =
-                    "Melee dodge chance: +" +
-                    (dodgeBonus * 100f).ToString("0") +
-                    "%";
+                    "UET_Stat_MeleeDodgeBonus".Translate(
+                        (dodgeBonus * 100f).ToString("0"));
 
                 return string.IsNullOrEmpty(original)
                     ? details
@@ -93,6 +90,7 @@ namespace UniqueEquipmentTraits.Effects
                     return 0f;
             }
         }
+
         internal static int InitialCharges(QualityCategory quality)
         {
             switch (quality)
@@ -178,7 +176,6 @@ namespace UniqueEquipmentTraits.Effects
                 pawn.health.RemoveHediff(hediff);
         }
 
-
         internal static bool CanUseEffect(
             ThingWithComps weapon,
             Pawn pawn)
@@ -191,7 +188,5 @@ namespace UniqueEquipmentTraits.Effects
                    (HasTailwind(weapon) ||
                     PrismaticEffect.HasPrismatic(weapon));
         }
-
-
     }
 }

@@ -19,6 +19,16 @@ namespace UniqueEquipmentTraits.Core.Armor
         {
             return CooldownTicks;
         }
+        public static int GetAdaptationTicks()
+        {
+            DamageDef damageDef =
+                DefDatabase<DamageDef>.GetNamedSilentFail(
+                    "UET_StunningPulse");
+
+            return damageDef != null
+                ? damageDef.stunAdaptationTicks
+                : 0;
+        }
 
         public static int GetStunTicks(
             QualityCategory quality)

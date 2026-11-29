@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -29,23 +28,46 @@ namespace UniqueEquipmentTraits.Core.Armor
                 ArmorTraitStunningPulseUtility.GetStunTicks(
                     quality);
 
+            string abilityLabel =
+                "UET_Armor_StunningPulse_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Stunning Pulse",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Releases a focused pulse that stuns a selected pawn." +
-                    "\n\nStun duration: " +
-                    (stunTicks / 60f).ToString("0.#") + " seconds" +
-                    "\nRange: " +
-                    range.ToString("0") + " cells" +
-                    "\nCharges: " +
-                    state.Charges + "/" + state.MaxCharges +
-                    "\nCharge regeneration: " +
-                    (ArmorTraitState.GetChargeRegenTicks(quality) / 60000f)
-                    .ToString("0.#") + " days" +
-                    "\nCooldown: 10 seconds" +
-                    "\nAdaptation: 20 seconds",
+                    "UET_Armor_StunningPulse_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Stat_StunTime".Translate(
+                        UETTimeUtility.FormatTicks(stunTicks))
+                    + "\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_CurrentCharges".Translate(
+                        state.Charges,
+                        state.MaxCharges)
+                    + "\n" +
+
+                    "UET_Common_ChargeRegenTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitState.GetChargeRegenTicks(
+                                quality)))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitStunningPulseUtility
+                                .GetCooldownTicks()))
+                    + "\n" +
+
+                    "UET_Armor_StunningPulse_AdaptationTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitStunningPulseUtility
+                                .GetAdaptationTicks())),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Abilities/Stun",
@@ -81,7 +103,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel.Wearer != pawn)
                                 return;
 
-
                             if (!ArmorTraitStunningPulseUtility.CanActivate(
                                 pawn,
                                 targetPawn,
@@ -107,7 +128,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 targetPawn);
-
                         },
 
                         // Range indicator
@@ -118,6 +138,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     pawn.Position,
                                     range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -147,17 +168,20 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate Stunning Pulse.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Stunning Pulse is on cooldown.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
 
             return command;

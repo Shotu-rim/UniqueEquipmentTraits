@@ -19,6 +19,23 @@ namespace UniqueEquipmentTraits.Core.Armor
 
         private const float BodySizeExponent = 0.20f;
         private const float BodyMassExponent = 0.12f;
+        private const float MinBodyFactor = 0.4f;
+        private const float MaxBodyFactor = 1.4f;
+        private const float MaxEquipmentResistance = 0.10f;
+        private const float MaxSlowdown = 0.95f;
+
+        public static float GetMaxSlowdown(
+            QualityCategory quality)
+        {
+            return Mathf.Min(
+                GetBaseSlowdown(quality) * MaxBodyFactor,
+                MaxSlowdown);
+        }
+
+        public static float GetMaxEquipmentResistance()
+        {
+            return MaxEquipmentResistance;
+        }
 
         public static float GetRange(
             QualityCategory quality)
@@ -140,11 +157,11 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             float bodyFactor = Mathf.Clamp(
                 (float)(sizeFactor * massFactor),
-                0.4f,
-                1.4f);
+                MinBodyFactor,
+                MaxBodyFactor);
 
             float equipmentFactor =
-                1f - 0.10f *
+                1f - MaxEquipmentResistance *
                 (equipmentMass /
                 (equipmentMass + ReferenceEquipmentMass));
 
@@ -153,7 +170,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                 bodyFactor *
                 equipmentFactor,
                 0f,
-                0.95f);
+                MaxSlowdown);
 
         }
 

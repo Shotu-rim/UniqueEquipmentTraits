@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -24,17 +23,29 @@ namespace UniqueEquipmentTraits.Core.Armor
             float range =
                 ArmorTraitKindleUtility.GetRange(quality);
 
+            string abilityLabel =
+                "UET_Armor_Kindle_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Kindle",
+                defaultLabel = abilityLabel,
+
                 defaultDesc =
-                    "Ignites a flammable cell within range." +
-                    "\n\nRange: " + range.ToString("0") +
-                    " cells" +
-                    "\nCooldown between uses: 5 seconds" +
-                    "\nGoodwill penalty: " +
-                    ArmorTraitKindleUtility
-                        .GetGoodwillPenalty(quality),
+                    "UET_Armor_Kindle_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitKindleUtility.GetCooldownTicks()))
+                    + "\n" +
+
+                    "UET_Common_GoodwillPenalty".Translate(
+                        ArmorTraitKindleUtility
+                            .GetGoodwillPenalty(quality)),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_Kindle",
@@ -59,7 +70,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                             canTargetItems = true
                         };
 
-
                     Find.Targeter.BeginTargeting(
                         targeting,
 
@@ -68,7 +78,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                         {
                             if (!target.IsValid)
                                 return;
-
 
                             if (apparel == null ||
                                 apparel.Wearer != pawn ||
@@ -97,7 +106,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 target.Cell);
-
                         },
 
                         // Ring limits
@@ -108,6 +116,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     pawn.Position,
                                     range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -125,7 +134,6 @@ namespace UniqueEquipmentTraits.Core.Armor
 
                         caster: pawn
                     );
-
                 }
             };
 
@@ -135,20 +143,20 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate Kindle.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Cooldown: " +
-                    (state.RemainingCooldownTicks / 60f)
-                        .ToString("0.#") +
-                    " seconds remaining.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
 
             return command;

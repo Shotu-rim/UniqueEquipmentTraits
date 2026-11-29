@@ -1,6 +1,6 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using System;
+using System.Linq;
 using System.Text.RegularExpressions;
 using Verse;
 
@@ -8,7 +8,8 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
 {
     /// <summary>
     /// Provides naming utilities for unique armor.
-    /// Formats names, retrieves item and material labels,
+    /// Formats names using localized language rules,
+    /// retrieves item and material labels,
     /// generates fictional owners, and handles possessive forms.
     /// Other mods can reuse these methods for custom equipment naming.
     /// </summary>
@@ -25,7 +26,32 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
             // Normalize whitespace
             name = Regex.Replace(name, @"\s+", " ");
 
-            // Apply English title capitalization
+            // Check localized capitalization rules
+            string titleCaseSetting =
+                "UET_Naming_TitleCaseEnabled"
+                    .Translate()
+                    .ToString()
+                    .Trim();
+
+            if (bool.TryParse(
+                    titleCaseSetting,
+                    out bool titleCaseEnabled) &&
+                !titleCaseEnabled)
+            {
+                return name;
+            }
+
+            string[] exceptions =
+                "UET_Naming_TitleCaseExceptions"
+                    .Translate()
+                    .ToString()
+                    .Split(
+                        new[] { ';' },
+                        StringSplitOptions.RemoveEmptyEntries)
+                    .Select(word => word.Trim())
+                    .Where(word => !string.IsNullOrEmpty(word))
+                    .ToArray();
+
             string[] words = name.Split(' ');
 
             for (int i = 0; i < words.Length; i++)
@@ -35,16 +61,13 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
                 if (string.IsNullOrEmpty(word))
                     continue;
 
-                // Keep short function words
                 string lower = word.ToLowerInvariant();
 
+                // Preserve localized function words
                 if (i > 0 &&
-                    (lower == "of" ||
-                     lower == "the" ||
-                     lower == "and" ||
-                     lower == "in" ||
-                     lower == "on" ||
-                     lower == "for"))
+                    exceptions.Contains(
+                        lower,
+                        StringComparer.OrdinalIgnoreCase))
                 {
                     words[i] = lower;
                     continue;
@@ -117,7 +140,7 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
             return name.ToStringShort;
         }
 
-        // Build the English possessive form without
+        // Build the localized possessive form without
         // duplicating an existing possessive suffix
         public static string MakePossessive(string name)
         {
@@ -126,14 +149,30 @@ namespace UniqueEquipmentTraits.Core.Armor.Naming
 
             name = name.Trim();
 
-            if (name.EndsWith("'s",
-                StringComparison.OrdinalIgnoreCase) ||
-                name.EndsWith("'"))
+            string[] suffixes =
+                "UET_Naming_PossessiveSuffixes"
+                    .Translate()
+                    .ToString()
+                    .Split(
+                        new[] { ';' },
+                        StringSplitOptions.RemoveEmptyEntries)
+                    .Select(suffix => suffix.Trim())
+                    .Where(suffix => !string.IsNullOrEmpty(suffix))
+                    .ToArray();
+
+            foreach (string suffix in suffixes)
             {
-                return name;
+                if (name.EndsWith(
+                    suffix,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return name;
+                }
             }
 
-            return name + "'s";
+            return "UET_Naming_PossessiveFormat"
+                .Translate(name)
+                .ToString();
         }
     }
 }

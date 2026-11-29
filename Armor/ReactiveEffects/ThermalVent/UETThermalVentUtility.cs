@@ -10,6 +10,23 @@ namespace UniqueEquipmentTraits.Core.Armor
     {
         private const float Radius = 2f;
         private const int MaxHitParts = 3;
+        internal static float GetRadius()
+        {
+            return Radius;
+        }
+
+        internal static int GetMaxHitParts()
+        {
+            return MaxHitParts;
+        }
+
+        internal static int GetDamagePool(
+            QualityCategory quality)
+        {
+            return quality == QualityCategory.Legendary
+                ? 8
+                : 4;
+        }
 
         internal static bool HasTargets(Pawn source)
         {
@@ -25,10 +42,7 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (targets.Count == 0)
                 return 0;
 
-            int damagePool =
-                quality == QualityCategory.Legendary
-                    ? 8
-                    : 4;
+            int damagePool = GetDamagePool(quality);
 
             int affectedTargets = 0;
 

@@ -1,7 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-    <UET_UniqueTrait>Unique trait</UET_UniqueTrait>
-    <UET_ActivationChance>Activation chance</UET_ActivationChance>
-    <UET_ActivationChanceDesc>Chance to activate the unique weapon trait when its activation conditions are met.</UET_ActivationChanceDesc>
-    <UET_EffectStrength>Effect strength</UET_EffectStrength>
-    <UET_EffectStrengthDesc>Base strength of the unique weapon trait's effect. Its actual impact depends on the trait's mechanics.</UET_EffectStrengthDesc>
+	<!-- Existing stats -->
+	<UET_UniqueTrait>Unique trait</UET_UniqueTrait>
+	<UET_ActivationChance>Activation chance</UET_ActivationChance>
+	<UET_ActivationChanceDesc>Chance to activate the unique weapon trait when its activation conditions are met.</UET_ActivationChanceDesc>
+	<UET_EffectStrength>Effect strength</UET_EffectStrength>
+	<UET_EffectStrengthDesc>Base strength of the unique weapon trait's effect. Its actual impact depends on the trait's mechanics.</UET_EffectStrengthDesc>
+	<!-- Skills -->
+	<UET_Stat_SkillBonus>{0}: +{1}</UET_Stat_SkillBonus>
+	<!-- Combat -->
+	<UET_Stat_MeleeDodgeRelative>Melee dodge chance: +{0}% (relative)</UET_Stat_MeleeDodgeRelative>
+	<UET_Stat_MeleeDodgeFlat>Melee dodge chance: +{0} pp</UET_Stat_MeleeDodgeFlat>
+	<UET_Stat_CriticalChance>Critical hit chance: +{0} pp</UET_Stat_CriticalChance>
+	<UET_Stat_CriticalDamage>Critical damage: +{0}%</UET_Stat_CriticalDamage>
+	<UET_Stat_MeleeCooldown>Melee cooldown: -{0}%</UET_Stat_MeleeCooldown>
+	<UET_Stat_AttackSpeed>Attack speed: +{0}%</UET_Stat_AttackSpeed>
+	<!-- Movement and work -->
+	<UET_Stat_MovementSpeed>Movement speed: +{0}%</UET_Stat_MovementSpeed>
+	<UET_Stat_WorkSpeed>Work speed: +{0}%</UET_Stat_WorkSpeed>
+	<UET_Stat_CraftingQuality>Crafted quality: +1 level ({0}% chance)</UET_Stat_CraftingQuality>
+	<UET_Stat_MovementAndAttackSpeed>Movement and attack speed: +{0}%</UET_Stat_MovementAndAttackSpeed>
+	<!-- Armor -->
+	<UET_Stat_ArmorRatingBonus>Armor (sharp, blunt, heat): +{0}%</UET_Stat_ArmorRatingBonus>
+	<UET_Stat_ArmorRatingPenalty>Armor (sharp, blunt, heat): -{0}%</UET_Stat_ArmorRatingPenalty>
+	<UET_Stat_MassIncrease>Mass: +{0}%</UET_Stat_MassIncrease>
+	<UET_Stat_MassReduction>Mass: -{0}%</UET_Stat_MassReduction>
+	<!-- Health -->
+	<UET_Stat_ImmunityGain>Immunity gain: +{0}%</UET_Stat_ImmunityGain>
+	<UET_Stat_DiseaseRisk>Disease risk: -{0}% (relative)</UET_Stat_DiseaseRisk>
+	<UET_Stat_Regeneration>Regeneration: +{0} HP/min</UET_Stat_Regeneration>
+	<UET_Stat_HealingInterval>Healing interval: {0} s</UET_Stat_HealingInterval>
+	<UET_Stat_CapacityBonus>Capacities: +{0}% (relative)</UET_Stat_CapacityBonus>
+	<!-- Psychic -->
+	<UET_Stat_NeuralHeatRecovery>Neural heat recovery: +{0}%</UET_Stat_NeuralHeatRecovery>
+	<UET_Stat_MentalBreakPrevention>Mental break prevention: {0}% chance</UET_Stat_MentalBreakPrevention>
+	<!-- Elemental and environmental immunities -->
+	<UET_Stat_HeatImmunity>Heat immunity</UET_Stat_HeatImmunity>
+	<UET_Stat_ColdImmunity>Cold immunity</UET_Stat_ColdImmunity>
+	<UET_Stat_AcidImmunity>Acid immunity</UET_Stat_AcidImmunity>
+	<UET_Stat_ElectricityImmunity>Electricity immunity</UET_Stat_ElectricityImmunity>
+	<UET_Stat_ToxicImmunity>Toxic immunity</UET_Stat_ToxicImmunity>
+	<UET_Stat_VacuumImmunity>Vacuum immunity</UET_Stat_VacuumImmunity>
+	<UET_Stat_ImmunityReduction>{0}: {1}% reduction</UET_Stat_ImmunityReduction>
+	<UET_Stat_ImmunityProtection>Protects the wearer and this apparel.</UET_Stat_ImmunityProtection>
+	<UET_Stat_ImmunityNoStack>Only the strongest matching immunity applies to the wearer.</UET_Stat_ImmunityNoStack>
+	    <!-- Stun -->
+    <UET_Stat_StunChance>Stun chance: {0}%</UET_Stat_StunChance>
+    <UET_Stat_StunDuration>Stun duration: {0} s</UET_Stat_StunDuration>
+	    <!-- Disarm -->
+    <UET_Stat_DisarmChance>Disarm chance: {0}%</UET_Stat_DisarmChance>
+	    <!-- Capacity penalties -->
+    <UET_Stat_MovingPenalty>Moving: -{0} pp</UET_Stat_MovingPenalty>
+    <UET_Stat_ManipulationPenalty>Manipulation: -{0} pp</UET_Stat_ManipulationPenalty>
+	    <!-- Capacity bonuses -->
+    <UET_Stat_MovingBonus>Moving: +{0}%</UET_Stat_MovingBonus>
+    <UET_Stat_ManipulationBonus>Manipulation: +{0}%</UET_Stat_ManipulationBonus>
+	    <!-- Bleeding -->
+    <UET_Stat_BleedingMultiplier>Bleeding multiplier: x{0}</UET_Stat_BleedingMultiplier>
+    <UET_Stat_BleedingIncrease>Bleeding increase: +{0}%</UET_Stat_BleedingIncrease>
+	    <!-- Psychic sensitivity -->
+    <UET_Stat_PsychicSensitivity>Psychic sensitivity: {0}%</UET_Stat_PsychicSensitivity>
+    <UET_Stat_TargetPsychicSensitivity>Target psychic sensitivity: {0}%</UET_Stat_TargetPsychicSensitivity>
+    <!-- Stat explanations -->
+    <UET_Stat_ExplanationBonus>{0}: +{1}%</UET_Stat_ExplanationBonus>
+	    <!-- Melee combat -->
+    <UET_Stat_MeleeAttackSpeed>Melee attack speed: +{0}%</UET_Stat_MeleeAttackSpeed>
+    <UET_Stat_MeleeDamagePenalty>Melee damage: -{0}%</UET_Stat_MeleeDamagePenalty>
+	    <UET_Stat_MeleeDodgeBonus>Melee dodge chance: +{0}%</UET_Stat_MeleeDodgeBonus>
+		
+		<UET_Stat_ExplanationPenalty>{0}: -{1}%</UET_Stat_ExplanationPenalty>
+		<UET_Stat_StunTime>Stun duration: {0}</UET_Stat_StunTime>
+		
+		<UET_Stat_RegenerationPerDay>Regeneration: {0} HP/day</UET_Stat_RegenerationPerDay>
+
+<UET_Stat_HealingIntervalTime>Time to restore 1 HP: {0}</UET_Stat_HealingIntervalTime>
 </LanguageData>

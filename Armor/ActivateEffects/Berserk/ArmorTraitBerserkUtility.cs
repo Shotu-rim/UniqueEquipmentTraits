@@ -15,6 +15,17 @@ namespace UniqueEquipmentTraits.Core.Armor
 
         private const int MasterworkGoodwillPenalty = -75;
         private const int LegendaryGoodwillPenalty = -60;
+        private const float Range = 19.9f;
+
+        public static float GetRange()
+        {
+            return Range;
+        }
+
+        public static float GetMaxPsychicSensitivity()
+        {
+            return MaxPsychicSensitivity;
+        }
 
         public static int GetDurationTicks(
             QualityCategory quality,

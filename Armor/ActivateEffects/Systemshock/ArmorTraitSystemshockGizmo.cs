@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -34,35 +33,51 @@ namespace UniqueEquipmentTraits.Core.Armor
             int goodwillPenalty =
                 ArmorTraitSystemshockUtility.GetGoodwillPenalty(quality);
 
+            string abilityLabel =
+                "UET_Armor_Systemshock_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "EMP Burst",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Releases an instantaneous electromagnetic " +
-                    "pulse at a selected location, disrupting " +
-                    "susceptible targets within its radius." +
-                    "\n\nRadius: " +
-                    radius.ToString("0") + " cells" +
-                    "\nRange: " +
-                    range.ToString("0") + " cells" +
-                    "\nCharges: " +
-                    state.Charges + "/" + state.MaxCharges +
-                    "\nCharge regeneration: " +
-                    (ArmorTraitState.GetChargeRegenTicks(
-                        quality) / 60000f).ToString("0.#") +
-                    " days" +
-                    "\nCooldown: " +
-                    (cooldownTicks / 60f).ToString("0.#") +
-                    " seconds" +
-                    "\nGoodwill penalty: " +
-                    goodwillPenalty +
-                    " per affected neutral or allied faction" +
-                    "\n\nAffects friendly units and the wearer. " +
-                    "Walls block the pulse. Goodwill is lost " +
-                    "when neutral or allied mechanoids or pawns " +
-                    "with bionic or prosthetic implants are hit, " +
-                    "even if the EMP causes no actual effect.",
+                    "UET_Armor_Systemshock_GizmoDesc".Translate()
+                    + "\n\n" +
+
+                    "UET_Armor_Systemshock_Radius".Translate(
+                        radius.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_CurrentCharges".Translate(
+                        state.Charges,
+                        state.MaxCharges)
+                    + "\n" +
+
+                    "UET_Common_ChargeRegenTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitState.GetChargeRegenTicks(
+                                quality)))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(cooldownTicks))
+                    + "\n" +
+
+                    "UET_Common_GoodwillPenaltyPerFaction".Translate(
+                        goodwillPenalty)
+                    + "\n\n" +
+
+                    "UET_Armor_Systemshock_FriendlyFire".Translate()
+                    + "\n" +
+
+                    "UET_Armor_Systemshock_WallBlock".Translate()
+                    + "\n" +
+
+                    "UET_Armor_Systemshock_Goodwill".Translate(),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_Systemshock",
@@ -93,7 +108,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                     Find.Targeter.BeginTargeting(
                         targeting,
 
-                        // Activation (to be implemented)
+                        // Activation
                         delegate (LocalTargetInfo target)
                         {
                             if (apparel.Wearer != pawn ||
@@ -105,8 +120,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                             {
                                 return;
                             }
-
-
 
                             ArmorTraitDef trait =
                                 DefDatabase<ArmorTraitDef>.GetNamedSilentFail(
@@ -124,8 +137,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 target.Cell);
-
-
                         },
 
                         // Range and blast radius indicators
@@ -170,22 +181,26 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate EMP Burst.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "EMP Burst is on cooldown.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
             else if (state.IsEffectActive)
             {
                 command.Disable(
-                    "EMP Burst is already active.");
+                    "UET_Common_AbilityActive".Translate(
+                        abilityLabel));
             }
 
             return command;

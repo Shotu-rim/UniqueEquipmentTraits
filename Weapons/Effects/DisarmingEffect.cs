@@ -1,5 +1,4 @@
-﻿
-using UniqueEquipmentTraits.Core;
+﻿using UniqueEquipmentTraits.Core;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -18,12 +17,10 @@ namespace UniqueEquipmentTraits.Effects
             }
 
             context.Report(
-                context.Attacker.LabelShort +
-                " disarmed " +
-                context.Victim.LabelShort +
-                ", knocking " +
-                dropped.LabelShort +
-                " to the ground.");
+                "UET_Message_DisarmingDisarm".Translate(
+                    context.Attacker.LabelShort,
+                    context.Victim.LabelShort,
+                    dropped.LabelShort));
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -34,32 +33,47 @@ namespace UniqueEquipmentTraits.Core.Armor
                 ArmorTraitOppressionUtility.GetBaseSlowdown(
                     quality);
 
+            string abilityLabel =
+                "UET_Armor_Oppression_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Oppression",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Inflicts an oppressive force on a selected pawn, " +
-                    "reducing its movement and attack speed." +
-                    "\n\nBase slowdown: " +
-                    (baseSlowdown * 100f).ToString("0.#") + "%" +
-                    "\nDuration: " +
-                    (durationTicks / 60f).ToString("0.#") +
-                    " seconds" +
-                    "\nRange: " +
-                    range.ToString("0") + " cells" +
-                    "\nCharges: " +
-                    state.Charges + "/" + state.MaxCharges +
-                    "\nCharge regeneration: " +
-                    (ArmorTraitState.GetChargeRegenTicks(
-                        quality) / 60000f).ToString("0.#") +
-                    " days" +
-                    "\nCooldown: " +
-                    (ArmorTraitOppressionUtility.GetCooldownTicks()
-                        / 60f).ToString("0.#") +
-                    " seconds" +
-                    "\n\nEffectiveness depends on the target's " +
-                    "body size, body mass and equipped gear.",
+                    "UET_Armor_Oppression_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Armor_Oppression_BaseSlowdown".Translate(
+                        (baseSlowdown * 100f).ToString("0.#"))
+                    + "\n" +
+
+                    "UET_Common_Duration".Translate(
+                        UETTimeUtility.FormatTicks(durationTicks))
+                    + "\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_CurrentCharges".Translate(
+                        state.Charges,
+                        state.MaxCharges)
+                    + "\n" +
+
+                    "UET_Common_ChargeRegenTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitState.GetChargeRegenTicks(
+                                quality)))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitOppressionUtility
+                                .GetCooldownTicks()))
+                    + "\n\n" +
+
+                    "UET_Armor_Oppression_Effectiveness".Translate(),
 
                 // Temporary icon until we create
                 // the dedicated Oppression artwork.
@@ -101,7 +115,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 return;
                             }
 
-
                             if (!ArmorTraitOppressionUtility.CanActivate(
                                 pawn,
                                 targetPawn,
@@ -127,7 +140,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 targetPawn);
-
                         },
 
                         // Range indicator
@@ -138,6 +150,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     pawn.Position,
                                     range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -167,17 +180,20 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate Oppression.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Oppression is on cooldown.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
 
             return command;

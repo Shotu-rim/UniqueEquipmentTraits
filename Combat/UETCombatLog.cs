@@ -40,18 +40,17 @@ namespace UniqueEquipmentTraits.Effects
                 context.Reports);
 
             string description =
-                $"{traitName} activated: " +
-                $"{attacker.LabelShort} → " +
-                $"{victim.LabelShort}. " +
-                results;
+                "UET_Message_WeaponTraitActivated".Translate(
+                    traitName,
+                    attacker.LabelShort,
+                    victim.LabelShort,
+                    results);
 
             UETCombatLogEntry entry =
                 new UETCombatLogEntry(
                     attacker,
                     victim,
                     description);
-
-
 
             Find.BattleLog.Add(entry);
         }
@@ -83,6 +82,5 @@ namespace UniqueEquipmentTraits.Effects
 
             Find.BattleLog.Add(entry);
         }
-
     }
 }

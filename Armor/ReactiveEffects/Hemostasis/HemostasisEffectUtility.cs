@@ -1,5 +1,4 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Verse;
 
 namespace UniqueEquipmentTraits.Core.Armor
@@ -75,7 +74,7 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             bodyPartName = selected.Part != null
                 ? selected.Part.LabelCap
-                : "unknown body part";
+                : "UET_Common_UnknownBodyPart".Translate().ToString();
 
             return true;
         }

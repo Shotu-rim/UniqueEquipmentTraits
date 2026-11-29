@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -65,11 +64,18 @@ namespace UniqueEquipmentTraits.Effects
             if (gained <= 0f)
                 return;
 
+            string attackerName =
+                context.Attacker != null
+                    ? context.Attacker.LabelShortCap.ToString()
+                    : "UET_Common_Unknown".Translate().ToString();
+
             context.Report(
-                $"{context.Attacker?.LabelShortCap ?? "Unknown"} " +
-                $"disrupted {victim.LabelShortCap}'s psychic abilities, " +
-                $"generating {gained:0.#} neural heat " +
-                $"({before:0.#} → {tracker.EntropyValue:0.#}).");
+                "UET_Message_DisruptiveNeuralHeat".Translate(
+                    attackerName,
+                    victim.LabelShortCap,
+                    gained.ToString("0.#"),
+                    before.ToString("0.#"),
+                    tracker.EntropyValue.ToString("0.#")));
         }
 
         private static bool CanReceiveNeuralHeat(Pawn pawn)

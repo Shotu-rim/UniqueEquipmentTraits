@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -22,19 +21,26 @@ namespace UniqueEquipmentTraits.Core.Armor
             int cooldownTicks =
                 ArmorTraitMindCleansingUtility.GetCooldownTicks(quality);
 
+            string abilityLabel =
+                "UET_Armor_MindCleansing_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Mind Cleansing",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Instantly removes all accumulated neural heat, " +
-                    "but temporarily paralyzes the wearer.\n\n" +
-                    "Paralysis: " +
-                    (paralysisTicks / 60f).ToString("0.#") +
-                    " seconds\n" +
-                    "Cooldown: " +
-                    (cooldownTicks / 2500f).ToString("0.#") +
-                    " hours",
+                    "UET_Armor_MindCleansing_Effect".Translate()
+                    + "\n" +
+
+                    "UET_Armor_MindCleansing_Paralysis".Translate()
+                    + "\n\n" +
+
+                    "UET_Armor_MindCleansing_ParalysisTime".Translate(
+                        UETTimeUtility.FormatTicks(paralysisTicks))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(cooldownTicks)),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_MindCleansing",
@@ -50,7 +56,6 @@ namespace UniqueEquipmentTraits.Core.Armor
 
                     if (wearer == null)
                         return;
-
 
                     if (apparel.Wearer != wearer ||
                         wearer.Dead ||
@@ -78,7 +83,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                         wearer,
                         apparel,
                         trait);
-
                 }
             };
 
@@ -90,26 +94,30 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             if (state.IsEffectActive)
             {
-                command.Disable("Mind cleansing is active.");
+                command.Disable(
+                    "UET_Common_AbilityActive".Translate(
+                        abilityLabel));
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Cooldown: " +
-                    (state.RemainingCooldownTicks / 2500f)
-                        .ToString("0.#") +
-                    " hours remaining.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
             else if (pawn == null ||
                      pawn.Dead ||
                      pawn.Downed ||
                      pawn.psychicEntropy == null)
             {
-                command.Disable("Wearer cannot activate Mind Cleansing.");
+                command.Disable(
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (pawn.psychicEntropy.EntropyValue <= 0f)
             {
-                command.Disable("No neural heat to cleanse.");
+                command.Disable(
+                    "UET_Armor_MindCleansing_NoNeuralHeat".Translate());
             }
 
             return command;

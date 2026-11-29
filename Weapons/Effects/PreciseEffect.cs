@@ -1,5 +1,4 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -78,16 +77,20 @@ namespace UniqueEquipmentTraits.Effects
                 totalBonus += bonusDamage;
 
                 damageDetails.Add(
-                    $"{part.Label}: +{bonusDamage:0.##}");
+                    "UET_Message_PrecisePartDamage".Translate(
+                        part.Label,
+                        bonusDamage.ToString("0.##"))
+                        .ToString());
             }
 
             if (totalBonus > 0f)
             {
                 context.Report(
-                    $"{context.Attacker.LabelShort} struck " +
-                    $"{context.Victim.LabelShort} with exceptional precision, " +
-                    $"dealing {totalBonus:0.##} additional damage " +
-                    $"({string.Join("; ", damageDetails)}).");
+                    "UET_Message_PreciseDamage".Translate(
+                        context.Attacker.LabelShort,
+                        context.Victim.LabelShort,
+                        totalBonus.ToString("0.##"),
+                        string.Join("; ", damageDetails)));
             }
         }
     }

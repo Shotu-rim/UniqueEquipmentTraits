@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -28,18 +27,29 @@ namespace UniqueEquipmentTraits.Core.Armor
             float range =
                 ArmorTraitSilenceUtility.GetRange();
 
+            string abilityLabel =
+                "UET_Armor_Silence_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Silence",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Temporarily suppresses the target's " +
-                    "psychic sensitivity.\n\n" +
-                    "Range: " + range.ToString("0") +
-                    " cells\n" +
-                    "Duration: 2 hours\n" +
-                    "Charges: " +
-                    state.Charges + "/" + state.MaxCharges,
+                    "UET_Armor_Silence_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_Duration".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitSilenceUtility.GetDurationTicks()))
+                    + "\n" +
+
+                    "UET_Common_CurrentCharges".Translate(
+                        state.Charges,
+                        state.MaxCharges),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_Silence",
@@ -114,6 +124,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     caster.Position,
                                     range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -141,15 +152,18 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !caster.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate Silence.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (state.MaxCharges <= 0)
             {
-                command.Disable("No charges configured.");
+                command.Disable(
+                    "UET_Common_NoChargesConfigured".Translate());
             }
             else if (!state.HasAvailableCharge)
             {
-                command.Disable("No charges available.");
+                command.Disable(
+                    "UET_Common_NoChargesAvailable".Translate());
             }
 
             return command;

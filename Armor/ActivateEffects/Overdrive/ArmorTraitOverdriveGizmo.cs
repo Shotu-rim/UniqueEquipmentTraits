@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -37,40 +36,59 @@ namespace UniqueEquipmentTraits.Core.Armor
                 ArmorTraitOverdriveUtility.GetExhaustedTicks(
                     quality);
 
+            string abilityLabel =
+                "UET_Armor_Overdrive_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Overdrive",
+                defaultLabel = abilityLabel,
 
                 defaultDesc =
-                    "Temporarily increases movement and attack speed, " +
-                    "followed by severe exhaustion." +
-                    "\n\nMovement and attack speed: +" +
-                    (speedBonus * 100f).ToString("0.#") + "%" +
-                    "\nDuration: " +
-                    (duration / 60f).ToString("0.#") +
-                    " seconds" +
-                    "\n\nExhausted:" +
-                    "\nMoving: -" +
-                    (penalty * 100f).ToString("0.#") +
-                    " percentage points" +
-                    "\nManipulation: -" +
-                    (penalty * 100f).ToString("0.#") +
-                    " percentage points" +
-                    "\nDuration: " +
-                    (exhaustion / 60f).ToString("0.#") +
-                    " seconds" +
-                    "\n\nCharges: " +
-                    state.Charges + "/" + state.MaxCharges +
-                    "\nCharge regeneration: " +
-                    (ArmorTraitState.GetChargeRegenTicks(
-                        quality) / 60000f).ToString("0.#") +
-                    " days" +
-                    "\nCooldown: " +
-                    (ArmorTraitOverdriveUtility.GetCooldownTicks()
-                        / 60f).ToString("0.#") +
-                    " seconds" +
-                    "\n\nCannot be activated while Overdrive " +
-                    "or Exhausted is active.",
+                    "UET_Armor_Overdrive_GizmoDesc".Translate()
+                    + "\n\n" +
+
+                    "UET_Stat_MovementAndAttackSpeed".Translate(
+                        (speedBonus * 100f).ToString("0.#"))
+                    + "\n" +
+
+                    "UET_Common_Duration".Translate(
+                        UETTimeUtility.FormatTicks(duration))
+                    + "\n\n" +
+
+                    "UET_Common_Aftereffect".Translate(
+                        "UET_Armor_Overdrive_Aftereffect".Translate())
+                    + "\n" +
+
+                    "UET_Stat_MovingPenalty".Translate(
+                        (penalty * 100f).ToString("0.#"))
+                    + "\n" +
+
+                    "UET_Stat_ManipulationPenalty".Translate(
+                        (penalty * 100f).ToString("0.#"))
+                    + "\n" +
+
+                    "UET_Common_Duration".Translate(
+                        UETTimeUtility.FormatTicks(exhaustion))
+                    + "\n\n" +
+
+                    "UET_Common_CurrentCharges".Translate(
+                        state.Charges,
+                        state.MaxCharges)
+                    + "\n" +
+
+                    "UET_Common_ChargeRegenTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitState.GetChargeRegenTicks(
+                                quality)))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitOverdriveUtility
+                                .GetCooldownTicks()))
+                    + "\n\n" +
+
+                    "UET_Armor_Overdrive_Restrictions".Translate(),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_Overdrive",
@@ -88,7 +106,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                         return;
                     }
 
-
                     ArmorTraitDef trait =
                         DefDatabase<ArmorTraitDef>.GetNamedSilentFail(
                             "UET_Overdrive");
@@ -104,7 +121,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                         pawn,
                         apparel,
                         trait);
-
                 }
             };
 
@@ -114,28 +130,32 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate Overdrive.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (
                 ArmorTraitOverdriveUtility.HasBlockingHediff(pawn))
             {
                 command.Disable(
-                    "Overdrive or Exhausted is active.");
+                    "UET_Armor_Overdrive_BlockedByHediff".Translate());
             }
             else if (state.IsEffectActive)
             {
                 command.Disable(
-                    "Overdrive is active.");
+                    "UET_Common_AbilityActive".Translate(
+                        abilityLabel));
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Overdrive is on cooldown.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
 
             return command;

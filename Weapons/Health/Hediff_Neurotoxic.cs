@@ -18,7 +18,10 @@ namespace UniqueEquipmentTraits
                 if (affectedCapacity == null)
                     return base.LabelBase;
 
-                return $"{base.LabelBase} — {affectedCapacity.label}";
+                return "UET_Weapon_Neurotoxic_CapacityLabel"
+                    .Translate(
+                        base.LabelBase,
+                        affectedCapacity.label);
             }
         }
 
@@ -32,8 +35,12 @@ namespace UniqueEquipmentTraits
                     return vanillaTooltip;
 
                 string neurotoxicTooltip =
-                    $"Affected capacity: {affectedCapacity.LabelCap}\n" +
-                    $"Capacity reduction: {FormatWeakening(Severity)}";
+                    "UET_Weapon_Neurotoxic_AffectedCapacity"
+                        .Translate(affectedCapacity.LabelCap)
+                    + "\n" +
+                    "UET_Weapon_Neurotoxic_CapacityReduction"
+                        .Translate(
+                            (Severity * 100f).ToString("F1"));
 
                 if (string.IsNullOrEmpty(vanillaTooltip))
                     return neurotoxicTooltip;
@@ -78,8 +85,9 @@ namespace UniqueEquipmentTraits
 
         public override string Readable(Pawn pawn)
         {
-            return "Neurotoxic: -" +
-                Hediff_Neurotoxic.FormatWeakening(TotalWeakening);
+            return "UET_Stat_ExplanationPenalty".Translate(
+                "UET_Weapon_Neurotoxic_Label".Translate(),
+                (TotalWeakening * 100f).ToString("F1"));
         }
     }
 }

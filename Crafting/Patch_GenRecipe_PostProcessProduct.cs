@@ -182,10 +182,10 @@ namespace UniqueEquipmentTraits.Crafting
         }
 
         private static void TryConvert(
-            ref Thing result,
-            RecipeDef recipeDef,
-            Pawn worker,
-            CraftContext context)
+    ref Thing result,
+    RecipeDef recipeDef,
+    Pawn worker,
+    CraftContext context)
         {
             if (result == null ||
                 recipeDef == null ||
@@ -262,32 +262,6 @@ namespace UniqueEquipmentTraits.Crafting
                 CompUniqueWeapon uniqueComp =
                     uniqueItem.TryGetComp<CompUniqueWeapon>();
 
-                if (isArmor)
-                {
-                    CompArmorTraits armorComp =
-                        uniqueItem.TryGetComp<CompArmorTraits>();
-
-                    if (uniqueComp == null ||
-                        armorComp == null ||
-                        armorComp.Traits == null ||
-                        armorComp.Traits.Count == 0)
-                    {
-                        Log.Warning(
-                            "[UET] Crafted unique armor has no armor trait: " +
-                            variantDef.defName);
-                        return;
-                    }
-                }
-                else if (uniqueComp == null ||
-                         uniqueComp.TraitsListForReading == null ||
-                         uniqueComp.TraitsListForReading.Count != 1)
-                {
-                    Log.Warning(
-                        "[UET] Unique weapon conversion failed: " +
-                        "invalid trait count.");
-                    return;
-                }
-
                 // Preserve non-quality properties
                 uniqueItem.StyleDef = product.StyleDef;
                 uniqueItem.StyleSourcePrecept =
@@ -331,8 +305,8 @@ namespace UniqueEquipmentTraits.Crafting
                 if (isArmor)
                 {
                     Messages.Message(
-                        worker.LabelShort +
-                        " has crafted a unique piece of armor imbued with extraordinary power.",
+                        "UET_Message_CraftedUniqueArmor".Translate(
+                            worker.LabelShort),
                         result,
                         MessageTypeDefOf.PositiveEvent);
                 }
@@ -345,17 +319,16 @@ namespace UniqueEquipmentTraits.Crafting
                     if (isPrismatic)
                     {
                         Messages.Message(
-                            worker.LabelShort +
-                            " has achieved the impossible, forging a weapon that defies all known science!",
+                            "UET_Message_CraftedPrismaticWeapon".Translate(
+                                worker.LabelShort),
                             result,
                             MessageTypeDefOf.PositiveEvent);
                     }
                     else
                     {
                         Messages.Message(
-                            worker.LabelShort +
-                            " has transcended the limits of craftsmanship, " +
-                            "forging a weapon imbued with extraordinary power.",
+                            "UET_Message_CraftedUniqueWeapon".Translate(
+                                worker.LabelShort),
                             result,
                             MessageTypeDefOf.PositiveEvent);
                     }
@@ -372,7 +345,7 @@ namespace UniqueEquipmentTraits.Crafting
             }
         }
 
-        private const bool CraftsmanshipDebugEnabled = false;
+        private static readonly bool CraftsmanshipDebugEnabled = false;
 
         private static void TryApplyCraftsmanship(
             Thing result,

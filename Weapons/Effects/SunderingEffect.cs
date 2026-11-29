@@ -127,8 +127,6 @@ namespace UniqueEquipmentTraits.Effects
             // Sundering triggers before damage
         }
 
-
-
         internal static void RecordCombatLog(MeleeAttackContext context)
         {
             if (context == null ||
@@ -137,7 +135,7 @@ namespace UniqueEquipmentTraits.Effects
                 context.Attacker == null ||
                 context.Victim == null ||
                 context.Weapon == null)
-                    return;
+                return;
 
             RimWorld.WeaponTraitDef sundering = null;
 
@@ -187,13 +185,12 @@ namespace UniqueEquipmentTraits.Effects
                     context.ArmorPiercingStrength);
 
             effectContext.Report(
-                $"{context.Attacker.LabelShort}'s weapon tears through " +
-                $"{context.Victim.LabelShort}'s defenses, ignoring " +
-                $"{context.ArmorPiercingStrength:P1} of their armor.");
+                "UET_Message_SunderingArmorPiercing".Translate(
+                    context.Attacker.LabelShort,
+                    context.Victim.LabelShort,
+                    context.ArmorPiercingStrength.ToString("P1")));
 
             UETCombatLog.Record(sundering, effectContext);
         }
-
-
     }
 }

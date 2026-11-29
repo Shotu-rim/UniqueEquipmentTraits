@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -45,9 +44,9 @@ namespace UniqueEquipmentTraits.Effects
             if (crippling == null)
                 return null;
 
-            return "Crippling: -" +
-                (crippling.Slowdown * 100f).ToString("0.#") +
-                "%";
+            return "UET_Stat_ExplanationPenalty".Translate(
+                "UET_Weapon_Crippling_Label".Translate(),
+                (crippling.Slowdown * 100f).ToString("0.#"));
         }
     }
 }

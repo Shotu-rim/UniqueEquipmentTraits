@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
 namespace UniqueEquipmentTraits.Core.Armor
@@ -38,9 +37,9 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (bonus <= 0f)
                 return null;
 
-            return "Hasted: +" +
-                (bonus * 100f).ToString("0.##") +
-                "%";
+            return "UET_Stat_ExplanationBonus".Translate(
+                "UET_Armor_Hasted_Label".Translate(),
+                (bonus * 100f).ToString("0.##"));
         }
     }
 }

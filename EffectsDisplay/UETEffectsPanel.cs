@@ -1,9 +1,9 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using UniqueEquipmentTraits.Core;
 using UniqueEquipmentTraits.Core.Armor;
 
 namespace UniqueEquipmentTraits.EffectsDisplay
@@ -37,7 +37,9 @@ namespace UniqueEquipmentTraits.EffectsDisplay
                 contentRect.width,
                 HeaderHeight);
 
-            Widgets.Label(headerRect, "Effects");
+            Widgets.Label(
+                headerRect,
+                "UET_UI_Effects".Translate());
 
             Rect scrollRect = new Rect(
                 contentRect.x,
@@ -167,28 +169,35 @@ namespace UniqueEquipmentTraits.EffectsDisplay
 
             if (effect.IsPassive)
             {
-                status = "Active";
+                status =
+                    "UET_UI_StatusActive".Translate();
             }
             else if (active)
             {
-                status = "Active: " +
-                    FormatRealSeconds(effect.RemainingActiveTicks);
+                status =
+                    "UET_UI_StatusActiveDuration".Translate(
+                        UETTimeUtility.FormatTicks(
+                            effect.RemainingActiveTicks));
             }
             else if (coolingDown)
             {
-                status = "Cooldown: " +
-                    (effect.EffectId == "UET_MindCleansing"
-                        ? FormatGameDuration(effect.RemainingCooldownTicks)
-                        : FormatRealSeconds(effect.RemainingCooldownTicks));
+                string duration =
+                    UETTimeUtility.FormatTicks(
+                        effect.RemainingCooldownTicks);
+
+                status =
+                    "UET_UI_StatusCooldown".Translate(duration);
             }
             else if (effect.MaxCharges > 0 &&
                      effect.Charges <= 0)
             {
-                status = "No charges";
+                status =
+                    "UET_UI_StatusNoCharges".Translate();
             }
             else
             {
-                status = "Ready to activate";
+                status =
+                    "UET_UI_StatusReady".Translate();
             }
 
             TextAnchor oldAnchor = Text.Anchor;
@@ -205,9 +214,9 @@ namespace UniqueEquipmentTraits.EffectsDisplay
         }
 
         private static void DrawHediffRow(
-     Rect rect,
-     Pawn pawn,
-     UETEffectDisplayEntry effect)
+            Rect rect,
+            Pawn pawn,
+            UETEffectDisplayEntry effect)
         {
             Hediff hediff = effect.Hediff;
 
@@ -264,14 +273,18 @@ namespace UniqueEquipmentTraits.EffectsDisplay
                 return string.Empty;
 
             string text =
-                effect.Charges + "/" + effect.MaxCharges;
+                "UET_UI_ChargeCounter".Translate(
+                    effect.Charges,
+                    effect.MaxCharges);
 
             if (effect.Charges < effect.MaxCharges &&
                 effect.RemainingChargeTicks > 0)
             {
-                text += " (" +
-                    FormatGameDuration(effect.RemainingChargeTicks) +
-                    ")";
+                text =
+                    "UET_UI_ChargeCounterWithRegen".Translate(
+                        text,
+                        UETTimeUtility.FormatTicks(
+                            effect.RemainingChargeTicks));
             }
 
             return text;
@@ -295,7 +308,9 @@ namespace UniqueEquipmentTraits.EffectsDisplay
                 if (tooltip.Length > 0)
                     tooltip.AppendLine().AppendLine();
 
-                tooltip.AppendLine("Equipment:");
+                tooltip.AppendLine(
+                    "UET_UI_Equipment".Translate().ToString());
+
                 tooltip.AppendLine(apparel.LabelCap);
 
                 BodyDef body = pawn?.RaceProps?.body;
@@ -309,7 +324,10 @@ namespace UniqueEquipmentTraits.EffectsDisplay
                     if (categories.Count > 0)
                     {
                         tooltip.AppendLine();
-                        tooltip.AppendLine("Protected body parts:");
+
+                        tooltip.AppendLine(
+                            "UET_UI_ProtectedBodyParts"
+                                .Translate().ToString());
 
                         List<string> labels = new List<string>();
 
@@ -341,31 +359,40 @@ namespace UniqueEquipmentTraits.EffectsDisplay
             switch (category)
             {
                 case ArmorTraitCategory.Helmet:
-                    return "Head";
+                    return "UET_Common_BodyCategoryHead"
+                        .Translate();
 
                 case ArmorTraitCategory.Neck:
-                    return "Neck";
+                    return "UET_Common_BodyCategoryNeck"
+                        .Translate();
 
                 case ArmorTraitCategory.Shoulders:
-                    return "Shoulders";
+                    return "UET_Common_BodyCategoryShoulders"
+                        .Translate();
 
                 case ArmorTraitCategory.Torso:
-                    return "Torso";
+                    return "UET_Common_BodyCategoryTorso"
+                        .Translate();
 
                 case ArmorTraitCategory.Arms:
-                    return "Arms";
+                    return "UET_Common_BodyCategoryArms"
+                        .Translate();
 
                 case ArmorTraitCategory.Hands:
-                    return "Hands";
+                    return "UET_Common_BodyCategoryHands"
+                        .Translate();
 
                 case ArmorTraitCategory.Waist:
-                    return "Waist";
+                    return "UET_Common_BodyCategoryWaist"
+                        .Translate();
 
                 case ArmorTraitCategory.Legs:
-                    return "Legs";
+                    return "UET_Common_BodyCategoryLegs"
+                        .Translate();
 
                 case ArmorTraitCategory.Feet:
-                    return "Feet";
+                    return "UET_Common_BodyCategoryFeet"
+                        .Translate();
 
                 default:
                     return null;
@@ -391,34 +418,6 @@ namespace UniqueEquipmentTraits.EffectsDisplay
 
                 return hash;
             }
-        }
-
-        private static string FormatRealSeconds(int ticks)
-        {
-            if (ticks <= 0)
-                return "0.0 s";
-
-            return (ticks / 60f).ToString("0.0") + " s";
-        }
-
-        private static string FormatGameDuration(int ticks)
-        {
-            if (ticks <= 0)
-                return "0 m";
-
-            const int TicksPerHour = 2500;
-            const float TicksPerMinute = TicksPerHour / 60f;
-
-            if (ticks >= TicksPerHour)
-            {
-                float hours = ticks / (float)TicksPerHour;
-                return hours.ToString("0.#") + " h";
-            }
-
-            int minutes = Mathf.CeilToInt(
-                ticks / TicksPerMinute);
-
-            return minutes + " m";
         }
     }
 }

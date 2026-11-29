@@ -1,5 +1,4 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using RimWorld;
 using UniqueEquipmentTraits.Core.Armor;
 using Verse;
@@ -62,7 +61,8 @@ namespace UniqueEquipmentTraits.EffectsDisplay
                     state.RemainingActiveTicks,
                     state.RemainingCooldownTicks,
                     state.RemainingChargeTicks,
-                    state.LastTriggeredPartLabel,
+                    ArmorTraitAnatomy.GetLocalizedDisplayCategory(
+                        state.LastTriggeredPartLabel),
                     isPassive));
             }
         }

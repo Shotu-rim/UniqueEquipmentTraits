@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -95,19 +94,17 @@ namespace UniqueEquipmentTraits.Effects
                 toxic.Severity += toxicIncrease;
             }
 
-
-
             float actualIncrease = Mathf.Max(
                 0f,
                 toxic.Severity - previousSeverity);
 
             context.Report(
-                $"{context.Attacker.LabelShort}'s Toxic infused " +
-                $"{victim.LabelShort} with a toxic substance, " +
-                $"increasing toxic buildup by {actualIncrease:P1} " +
-                $"(from {previousSeverity:P1} to {toxic.Severity:P1}).");
-
-
+                "UET_Message_ToxicBuildup".Translate(
+                    context.Attacker.LabelShort,
+                    victim.LabelShort,
+                    actualIncrease.ToString("P1"),
+                    previousSeverity.ToString("P1"),
+                    toxic.Severity.ToString("P1")));
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿
-using HarmonyLib;
+﻿using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
 using UniqueEquipmentTraits.Effects;
@@ -10,7 +9,6 @@ namespace UniqueEquipmentTraits.Core.Armor
     [HarmonyPatch(typeof(Thing), nameof(Thing.TakeDamage))]
     public static class Patch_HemostasisDamage
     {
-
         [System.ThreadStatic]
         private static Dictionary<Pawn, int> damageDepth;
 
@@ -43,7 +41,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                 damageDepth[pawn] = depth - 1;
         }
 
-
         [HarmonyPrefix]
         public static void Prefix(
             Thing __instance,
@@ -71,7 +68,6 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             __state = pawn.health.hediffSet.BleedRateTotal;
         }
-
 
         [HarmonyPostfix]
         public static void Postfix(
@@ -144,7 +140,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                 UETCombatLog.Record(
                     trait,
                     pawn,
-                    "Medical nanobots attempted to activate, but failed to seal the bleeding.");
+                    "UET_Message_HemostasisFailed".Translate());
 
                 return;
             }
@@ -161,15 +157,15 @@ namespace UniqueEquipmentTraits.Core.Armor
                 UETCombatLog.Record(
                     trait,
                     pawn,
-                    "Medical nanobots successfully sealed bleeding in the " +
-                    bodyPartName + ".");
+                    "UET_Message_HemostasisSuccess".Translate(
+                        bodyPartName));
             }
             else
             {
                 UETCombatLog.Record(
                     trait,
                     pawn,
-                    "Medical nanobots activated, but no eligible bleeding wound was found.");
+                    "UET_Message_HemostasisNoWound".Translate());
             }
         }
 
@@ -185,6 +181,5 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             return __exception;
         }
-
     }
 }

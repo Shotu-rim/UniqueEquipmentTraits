@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using System;
 using System.Collections.Generic;
 using Verse;
@@ -109,11 +108,13 @@ namespace UniqueEquipmentTraits.Effects
             if (partsAffected > 0)
             {
                 context.Report(
-                    $"{context.Attacker.LabelShort} inflicted burns on " +
-                    $"{victim.LabelShort}, affecting {partsAffected} " +
-                    $"body part(s) for {totalDamageDealt:F1} total damage " +
-                    $"({burnDamage:F1} base damage per part): " +
-                    $"{string.Join(", ", burnedParts)}.");
+                    "UET_Message_InfernalBurns".Translate(
+                        context.Attacker.LabelShort,
+                        victim.LabelShort,
+                        partsAffected,
+                        totalDamageDealt.ToString("F1"),
+                        burnDamage.ToString("F1"),
+                        string.Join(", ", burnedParts)));
             }
         }
     }

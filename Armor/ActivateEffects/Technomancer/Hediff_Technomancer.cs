@@ -1,5 +1,5 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
+using UniqueEquipmentTraits.Core;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -13,11 +13,9 @@ namespace UniqueEquipmentTraits.Effects
         {
             get
             {
-                return "+" +
-                    (CapacityBonus * 100f).ToString("0.##") +
-                    "%, " +
-                    (TicksRemaining / 60f).ToString("0.0") +
-                    " s";
+                return "UET_Common_EffectStrengthAndTime".Translate(
+                    "+" + (CapacityBonus * 100f).ToString("0.##") + "%",
+                    UETTimeUtility.FormatTicks(TicksRemaining));
             }
         }
 

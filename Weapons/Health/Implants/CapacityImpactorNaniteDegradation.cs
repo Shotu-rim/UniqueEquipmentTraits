@@ -1,5 +1,4 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
 using Verse;
 
@@ -21,7 +20,9 @@ namespace UniqueEquipmentTraits.Implants
         {
             StringBuilder text = new StringBuilder();
 
-            text.Append("Nanite degradation:");
+            text.Append(
+                "UET_Weapon_NaniteDisruptor_Degradation"
+                    .Translate().ToString());
 
             foreach (Hediff degradation in degradations)
             {
@@ -36,14 +37,16 @@ namespace UniqueEquipmentTraits.Implants
                     : degradation.Severity;
 
                 string partName = degradation.Part != null
-                    ? degradation.Part.LabelCap
-                    : "Unknown part";
+                    ? degradation.Part.LabelCap.ToString()
+                    : "UET_Common_UnknownBodyPart".Translate().ToString();
 
                 text.Append("\n    ");
-                text.Append(partName);
-                text.Append(": -");
-                text.Append((damage * 100f).ToString("0.#"));
-                text.Append("%");
+
+                text.Append(
+                    "UET_Stat_ExplanationPenalty".Translate(
+                        partName,
+                        (damage * 100f).ToString("0.#"))
+                    .ToString());
             }
 
             return text.ToString();

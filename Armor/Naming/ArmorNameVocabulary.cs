@@ -1,41 +1,43 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using Verse;
 
 namespace UniqueEquipmentTraits.Core.Armor.Naming
 {
     /// <summary>
     /// Provides vocabulary used to generate names for unique armor.
-    /// Exposes shared neutral nouns and trait-specific adjectives and concepts.
+    /// Shared neutral nouns are loaded from localized XML.
     /// Other mods can supply custom naming vocabulary through ArmorTraitDef.
     /// </summary>
     public static class ArmorNameVocabulary
     {
-        // Shared vocabulary of neutral proper names
-        private static readonly List<string> NeutralNouns =
-            new List<string>
-            {
-                "Aegis",
-                "Beacon",
-                "Crown",
-                "Dawn",
-                "Eclipse",
-                "Ember",
-                "Horizon",
-                "Legacy",
-                "Omen",
-                "Pinnacle",
-                "Requiem",
-                "Sentinel",
-                "Solstice",
-                "Tempest",
-                "Vanguard",
-                "Whisper"
-            };
+        private const string NeutralNounsKey =
+            "UET_Naming_ArmorNeutralNouns";
 
         public static IReadOnlyList<string> GetNeutralNouns()
         {
-            return NeutralNouns;
+            string vocabulary =
+                NeutralNounsKey.Translate().ToString();
+
+            // Ignore missing or empty translations
+            if (string.IsNullOrWhiteSpace(vocabulary) ||
+                string.Equals(
+                    vocabulary.Trim(),
+                    NeutralNounsKey,
+                    StringComparison.Ordinal))
+            {
+                return Array.Empty<string>();
+            }
+
+            return vocabulary
+                .Split(
+                    new[] { ';' },
+                    StringSplitOptions.RemoveEmptyEntries)
+                .Select(noun => noun.Trim())
+                .Where(noun => !string.IsNullOrEmpty(noun))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
         }
 
         public static IReadOnlyList<string> GetAdjectives(

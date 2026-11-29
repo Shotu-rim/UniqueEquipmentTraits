@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -24,17 +23,30 @@ namespace UniqueEquipmentTraits.Core.Armor
             float range =
                 ArmorTraitToxicCloudUtility.GetRange(quality);
 
+            string abilityLabel =
+                "UET_Armor_ToxicCloud_Ability".Translate();
+
             Command_Action command = new Command_Action
             {
-                defaultLabel = "Toxic Cloud",
+                defaultLabel = abilityLabel,
+
                 defaultDesc =
-                    "Releases a cloud of toxic gas at a targeted location." +
-                    "\n\nRange: " + range.ToString("0") +
-                    " cells" +
-                    "\nCooldown between uses: 5 seconds" +
-                    "\nGoodwill penalty: " +
-                    ArmorTraitToxicCloudUtility
-                        .GetGoodwillPenalty(quality),
+                    "UET_Armor_ToxicCloud_Effect".Translate()
+                    + "\n\n" +
+
+                    "UET_Common_Range".Translate(
+                        range.ToString("0"))
+                    + "\n" +
+
+                    "UET_Common_Cooldown".Translate(
+                        UETTimeUtility.FormatTicks(
+                            ArmorTraitToxicCloudUtility
+                                .GetCooldownTicks()))
+                    + "\n" +
+
+                    "UET_Common_GoodwillPenalty".Translate(
+                        ArmorTraitToxicCloudUtility
+                            .GetGoodwillPenalty(quality)),
 
                 icon = ContentFinder<Texture2D>.Get(
                     "UI/Commands/UET_ToxicCloud",
@@ -68,7 +80,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                             if (!target.IsValid)
                                 return;
 
-
                             if (apparel == null ||
                                 apparel.Wearer != pawn)
                             {
@@ -100,7 +111,6 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 apparel,
                                 trait,
                                 target.Cell);
-
                         },
 
                         // Ring limits
@@ -111,6 +121,7 @@ namespace UniqueEquipmentTraits.Core.Armor
                                 GenDraw.DrawRadiusRing(
                                     pawn.Position,
                                     range);
+
                                 ArmorTraitTargetingUtility.DrawHoveredTarget();
                             }
                         },
@@ -137,25 +148,25 @@ namespace UniqueEquipmentTraits.Core.Armor
                 !pawn.Spawned)
             {
                 command.Disable(
-                    "Wearer cannot activate Toxic Cloud.");
+                    "UET_Common_WearerCannotActivate".Translate(
+                        abilityLabel));
             }
             else if (!ModsConfig.BiotechActive)
             {
                 command.Disable(
-                    "Toxic Cloud requires Biotech.");
+                    "UET_Common_RequiresBiotech".Translate());
             }
             else if (!state.HasAvailableCharge)
             {
                 command.Disable(
-                    "No charges available.");
+                    "UET_Common_NoChargesAvailable".Translate());
             }
             else if (state.IsOnCooldown)
             {
                 command.Disable(
-                    "Cooldown: " +
-                    (state.RemainingCooldownTicks / 60f)
-                        .ToString("0.#") +
-                    " seconds remaining.");
+                    "UET_Common_RemainingCooldownTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            state.RemainingCooldownTicks)));
             }
 
             return command;

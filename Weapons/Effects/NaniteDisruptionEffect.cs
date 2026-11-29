@@ -1,6 +1,6 @@
-﻿
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UniqueEquipmentTraits.Traits;
+using Verse;
 
 namespace UniqueEquipmentTraits.Effects
 {
@@ -22,7 +22,10 @@ namespace UniqueEquipmentTraits.Effects
                 return;
 
             string attacker =
-                context.Attacker?.LabelShort ?? "Unknown attacker";
+                context.Attacker != null
+                    ? context.Attacker.LabelShort.ToString()
+                    : "UET_Common_UnknownAttacker"
+                        .Translate().ToString();
 
             string victim = context.Victim.LabelShort;
 
@@ -36,22 +39,27 @@ namespace UniqueEquipmentTraits.Effects
                 totalApplied += part.AppliedPercent;
 
                 details.Add(
-                    $"{part.PartName}: " +
-                    $"+{part.AppliedPercent:F1} pp " +
-                    $"(total: {part.TotalPercent:F1}%)");
+                    "UET_Message_NaniteDisruptionPart".Translate(
+                        part.PartName,
+                        part.AppliedPercent.ToString("F1"),
+                        part.TotalPercent.ToString("F1"))
+                        .ToString());
             }
 
             string targetType = result.IsMechanoid
-                ? "mechanical components"
-                : "implants";
+                ? "UET_Message_NaniteDisruptionMechanical"
+                    .Translate().ToString()
+                : "UET_Message_NaniteDisruptionImplants"
+                    .Translate().ToString();
 
             context.Report(
-                $"{attacker} released disruptive nanites " +
-                $"into {victim}, degrading " +
-                $"{result.Parts.Count} {targetType} " +
-                $"by a total of {totalApplied:F1} " +
-                $"percentage points: " +
-                string.Join("; ", details) + ".");
+                "UET_Message_NaniteDisruption".Translate(
+                    attacker,
+                    victim,
+                    result.Parts.Count,
+                    targetType,
+                    totalApplied.ToString("F1"),
+                    string.Join("; ", details)));
         }
     }
 }

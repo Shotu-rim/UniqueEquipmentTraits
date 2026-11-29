@@ -10,6 +10,20 @@ namespace UniqueEquipmentTraits.Core.Armor
     public static class ArmorTraitShreddingUtility
     {
         private const int CooldownTicks = 600;
+        public static float GetRange(QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Masterwork:
+                    return 15f;
+
+                case QualityCategory.Legendary:
+                    return 20f;
+
+                default:
+                    return 0f;
+            }
+        }
 
         public static float GetBleedingMultiplier(
             QualityCategory quality)
@@ -56,7 +70,7 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (GetBleedingMultiplier(quality) <= 1f)
                 return false;
 
-            float range = ArmorTraitMedicUtility.GetRange(quality);
+            float range = GetRange(quality);
 
             if (!target.Position.InHorDistOf(
                     caster.Position, range))

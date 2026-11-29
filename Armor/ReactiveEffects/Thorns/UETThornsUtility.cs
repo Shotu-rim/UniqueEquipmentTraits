@@ -1,58 +1,95 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UnityEngine;
-using Verse;
 
-namespace UniqueEquipmentTraits.Core.Armor
+public static class UETThornsUtility
 {
-    public static class UETThornsUtility
+    public static float GetBaseReflection(
+        QualityCategory quality)
     {
-        public static float CalculateReflection(
-            Apparel apparel,
-            float actualDamage)
+        switch (quality)
         {
-            if (apparel == null || actualDamage <= 0f)
+            case QualityCategory.Masterwork:
+                return 0.25f;
+
+            case QualityCategory.Legendary:
+                return 0.35f;
+
+            default:
                 return 0f;
-
-            QualityCategory quality;
-
-            if (!apparel.TryGetQuality(out quality))
-                return 0f;
-
-            float baseReflection;
-            float massMultiplier;
-            float maxMassBonus;
-
-            switch (quality)
-            {
-                case QualityCategory.Masterwork:
-                    baseReflection = 0.25f;
-                    massMultiplier = 0.03f;
-                    maxMassBonus = 0.15f;
-                    break;
-
-                case QualityCategory.Legendary:
-                    baseReflection = 0.35f;
-                    massMultiplier = 0.04f;
-                    maxMassBonus = 0.20f;
-                    break;
-
-                default:
-                    return 0f;
-            }
-
-            float mass = Mathf.Max(
-                0f,
-                apparel.GetStatValue(StatDefOf.Mass));
-
-            float massBonus = Mathf.Min(
-                maxMassBonus,
-                massMultiplier * Mathf.Sqrt(mass));
-
-            float reflectionFactor =
-                baseReflection + massBonus;
-
-            return actualDamage * reflectionFactor;
         }
+    }
+
+    public static float GetMassMultiplier(
+        QualityCategory quality)
+    {
+        switch (quality)
+        {
+            case QualityCategory.Masterwork:
+                return 0.03f;
+
+            case QualityCategory.Legendary:
+                return 0.04f;
+
+            default:
+                return 0f;
+        }
+    }
+
+    public static float GetMaxMassBonus(
+        QualityCategory quality)
+    {
+        switch (quality)
+        {
+            case QualityCategory.Masterwork:
+                return 0.15f;
+
+            case QualityCategory.Legendary:
+                return 0.20f;
+
+            default:
+                return 0f;
+        }
+    }
+
+    public static float GetReflectionFactor(
+        Apparel apparel)
+    {
+        if (apparel == null)
+            return 0f;
+
+        QualityCategory quality;
+
+        if (!apparel.TryGetQuality(out quality))
+            return 0f;
+
+        float baseReflection =
+            GetBaseReflection(quality);
+
+        float massMultiplier =
+            GetMassMultiplier(quality);
+
+        float maxMassBonus =
+            GetMaxMassBonus(quality);
+
+        float mass = Mathf.Max(
+            0f,
+            apparel.GetStatValue(StatDefOf.Mass));
+
+        float massBonus = Mathf.Min(
+            maxMassBonus,
+            massMultiplier * Mathf.Sqrt(mass));
+
+        return baseReflection + massBonus;
+    }
+
+    public static float CalculateReflection(
+        Apparel apparel,
+        float actualDamage)
+    {
+        if (apparel == null || actualDamage <= 0f)
+            return 0f;
+
+        return actualDamage *
+            GetReflectionFactor(apparel);
     }
 }

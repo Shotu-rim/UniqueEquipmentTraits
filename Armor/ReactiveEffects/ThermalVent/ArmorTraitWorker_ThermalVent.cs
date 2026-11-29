@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UniqueEquipmentTraits.Effects;
 using Verse;
 
@@ -8,6 +7,21 @@ namespace UniqueEquipmentTraits.Core.Armor
     public class ArmorTraitWorker_ThermalVent
         : ArmorTraitWorker
     {
+        public static float GetActivationChance(
+            QualityCategory quality)
+        {
+            return WeaponTraitQuality.GetEffectStrength(
+                quality);
+        }
+
+        public static int GetCooldownTicks(
+            QualityCategory quality)
+        {
+            return quality == QualityCategory.Legendary
+                ? 600
+                : 900;
+        }
+
         public override bool CanActivate(
             ArmorTraitActivationContext context)
         {
@@ -34,8 +48,7 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (!context.Apparel.TryGetQuality(out quality))
                 return 0f;
 
-            return WeaponTraitQuality.GetEffectStrength(
-                quality);
+            return GetActivationChance(quality);
         }
 
         public override int GetCooldownTicks(
@@ -52,9 +65,7 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (!context.Apparel.TryGetQuality(out quality))
                 return 900;
 
-            return quality == QualityCategory.Legendary
-                ? 600
-                : 900;
+            return GetCooldownTicks(quality);
         }
 
         public override bool TryActivate(
@@ -76,15 +87,16 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (affectedTargets <= 0)
                 return false;
 
+            string messageKey =
+                affectedTargets == 1
+                    ? "UET_Message_ThermalVentSingle"
+                    : "UET_Message_ThermalVentMultiple";
+
             string description =
-                context.Defender.LabelShort + "'s " +
-                context.Apparel.LabelShort +
-                " releases a violent burst of superheated air, " +
-                "scorching " +
-                affectedTargets +
-                (affectedTargets == 1
-                    ? " nearby creature."
-                    : " nearby creatures.");
+                messageKey.Translate(
+                    context.Defender.LabelShort,
+                    context.Apparel.LabelShort,
+                    affectedTargets);
 
             UETCombatLog.Record(
                 context.Trait,

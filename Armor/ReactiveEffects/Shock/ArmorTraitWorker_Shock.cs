@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using UniqueEquipmentTraits.Core;
 using UniqueEquipmentTraits.Effects;
 using Verse;
@@ -8,6 +7,38 @@ namespace UniqueEquipmentTraits.Core.Armor
 {
     public class ArmorTraitWorker_Shock : ArmorTraitWorker
     {
+        public static float GetShockChance(
+            QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Masterwork:
+                    return 0.45f;
+
+                case QualityCategory.Legendary:
+                    return 0.525f;
+
+                default:
+                    return 0f;
+            }
+        }
+
+        public static int GetStunTicks(
+            QualityCategory quality)
+        {
+            switch (quality)
+            {
+                case QualityCategory.Masterwork:
+                    return 120;
+
+                case QualityCategory.Legendary:
+                    return 180;
+
+                default:
+                    return 0;
+            }
+        }
+
         public override bool CanActivate(
             ArmorTraitActivationContext context)
         {
@@ -30,24 +61,11 @@ namespace UniqueEquipmentTraits.Core.Armor
             if (!context.Apparel.TryGetQuality(out quality))
                 return;
 
-            float chance;
-            int stunTicks;
+            float chance = GetShockChance(quality);
+            int stunTicks = GetStunTicks(quality);
 
-            switch (quality)
-            {
-                case QualityCategory.Masterwork:
-                    chance = 0.45f;
-                    stunTicks = 120;
-                    break;
-
-                case QualityCategory.Legendary:
-                    chance = 0.525f;
-                    stunTicks = 180;
-                    break;
-
-                default:
-                    return;
-            }
+            if (chance <= 0f || stunTicks <= 0)
+                return;
 
             if (!Rand.Chance(chance))
                 return;
@@ -60,24 +78,18 @@ namespace UniqueEquipmentTraits.Core.Armor
                 return;
             }
 
-
             string description =
-                context.Defender.LabelShort +
-                "'s " +
-                context.Apparel.LabelShort +
-                " releases a powerful electrical discharge, " +
-                "stunning " +
-                context.Attacker.LabelShort +
-                " for " +
-                (stunTicks / 60f).ToString("0.#") +
-                " seconds.";
+                "UET_Message_ShockStun".Translate(
+                    context.Defender.LabelShort,
+                    context.Apparel.LabelShort,
+                    context.Attacker.LabelShort,
+                    UETTimeUtility.FormatTicks(stunTicks));
 
             UETCombatLog.Record(
                 context.Trait,
                 context.Defender,
                 description,
                 context.Attacker);
-
         }
     }
 }

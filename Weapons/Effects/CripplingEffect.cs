@@ -1,7 +1,7 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using System;
 using UnityEngine;
+using UniqueEquipmentTraits.Core;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -75,14 +75,22 @@ namespace UniqueEquipmentTraits.Effects
                 strength,
                 durationTicks);
 
-            context.Report(
-                $"{context.Attacker.LabelShort} slowed " +
-                $"{context.Victim.LabelShort}, reducing their movement speed " +
-                $"by {strength:P0} for {durationSeconds:0.#} seconds " +
-                $"(target mass: {bodyWeight:0.#} kg). " +
-                (overwritten
-                ? "The previous effect was replaced."
-                : ""));
+            string description =
+                "UET_Message_CripplingSlowdown".Translate(
+                    context.Attacker.LabelShort,
+                    context.Victim.LabelShort,
+                    strength.ToString("P0"),
+                    UETTimeUtility.FormatTicks(durationTicks),
+                    bodyWeight.ToString("0.#"));
+
+            if (overwritten)
+            {
+                description += " " +
+                    "UET_Message_CripplingReplaced"
+                        .Translate().ToString();
+            }
+
+            context.Report(description);
         }
     }
 }

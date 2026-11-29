@@ -1,5 +1,4 @@
-﻿
-using RimWorld;
+﻿using RimWorld;
 using Verse;
 
 namespace UniqueEquipmentTraits.Effects
@@ -48,9 +47,9 @@ namespace UniqueEquipmentTraits.Effects
             if (oppression == null)
                 return null;
 
-            return "Oppression: -" +
-                (oppression.Slowdown * 100f).ToString("0.#") +
-                "%";
+            return "UET_Stat_ExplanationPenalty".Translate(
+                "UET_Armor_Oppression_Ability".Translate(),
+                (oppression.Slowdown * 100f).ToString("0.#"));
         }
     }
 }

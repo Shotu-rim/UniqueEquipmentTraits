@@ -1,5 +1,5 @@
-﻿
-using UniqueEquipmentTraits.Traits;
+﻿using UniqueEquipmentTraits.Traits;
+using Verse;
 
 namespace UniqueEquipmentTraits.Effects
 {
@@ -19,9 +19,10 @@ namespace UniqueEquipmentTraits.Effects
             if (healed > 0f)
             {
                 context.Report(
-                    $"{context.Attacker.LabelShort}'s Bloodseeker " +
-                    $"feasted on {context.Victim.LabelShort}'s wounds, " +
-                    $"restoring {healed:F2} HP.");
+                    "UET_Message_BloodseekerHeal".Translate(
+                        context.Attacker.LabelShort,
+                        context.Victim.LabelShort,
+                        healed.ToString("F2")));
             }
         }
     }

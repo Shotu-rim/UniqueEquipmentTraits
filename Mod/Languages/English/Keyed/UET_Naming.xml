@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+    <!--
+        Shared vocabulary for unique armor names.
+        Entries are separated by semicolons.
+        Translators may freely translate, add or remove entries.
+    -->
+
+    <UET_Naming_ArmorNeutralNouns>
+        Aegis;
+        Beacon;
+        Crown;
+        Dawn;
+        Eclipse;
+        Ember;
+        Horizon;
+        Legacy;
+        Omen;
+        Pinnacle;
+        Requiem;
+        Sentinel;
+        Solstice;
+        Tempest;
+        Vanguard;
+        Whisper;
+        Abyss;
+        Aether;
+        Anchor;
+        Apex;
+        Ascendant;
+        Aurora;
+        Bastion;
+        Bulwark;
+        Catalyst;
+        Citadel;
+        Comet;
+        Covenant;
+        Crucible;
+        Dominion;
+        Dusk;
+        Echo;
+        Eden;
+        Eternity;
+        Exodus;
+        Falcon;
+        Fate;
+        Fortress;
+        Genesis;
+        Guardian;
+        Halo;
+        Harbinger;
+        Haven;
+        Heart;
+        Herald;
+        Infinity;
+        Labyrinth;
+        Leviathan;
+        Meridian;
+        Mirage;
+        Monarch;
+        Nebula;
+        Nexus;
+        Nightfall;
+        Nova;
+        Obelisk;
+        Oblivion;
+        Oracle;
+        Origin;
+        Paragon;
+        Pathfinder;
+        Phoenix;
+        Pilgrim;
+        Polaris;
+        Prism;
+        Providence;
+        Pulsar;
+        Radiance;
+        Rampart;
+        Raven;
+        Revenant;
+        Rift;
+        Sanctuary;
+        Seraph;
+        Serenity;
+        Shadow;
+        Shroud;
+        Singularity;
+        Sovereign;
+        Specter;
+        Spire;
+        Starfall;
+        Storm;
+        Summit;
+        Titan;
+        Twilight;
+        Unity;
+        Valor;
+        Veil;
+        Vigil;
+        Void;
+        Vortex;
+        Warden;
+        Watchtower;
+        Zenith;
+        Asylum;
+        Eternum;
+        Odyssey;
+        Resolute;
+        Tranquility
+    </UET_Naming_ArmorNeutralNouns>
+	    <!-- Name capitalization rules -->
+    <UET_Naming_TitleCaseEnabled>true</UET_Naming_TitleCaseEnabled>
+
+    <UET_Naming_TitleCaseExceptions>of;the;and;in;on;for</UET_Naming_TitleCaseExceptions>
+
+    <!-- Possessive name formatting -->
+    <UET_Naming_PossessiveFormat>{0}'s</UET_Naming_PossessiveFormat>
+
+    <UET_Naming_PossessiveSuffixes>'s;'</UET_Naming_PossessiveSuffixes>
+	    <!--
+        Trait-based armor name patterns.
+        Translators may rearrange placeholders
+        to match their language's grammar.
+    -->
+
+    <!-- {0}: trait adjective, {1}: item -->
+    <UET_Naming_Pattern_TraitAdjective>{0} {1}</UET_Naming_Pattern_TraitAdjective>
+
+    <!-- {0}: item, {1}: trait concept -->
+    <UET_Naming_Pattern_TraitConcept>{0} of {1}</UET_Naming_Pattern_TraitConcept>
+
+    <!-- {0}: material, {1}: item, {2}: trait concept -->
+    <UET_Naming_Pattern_MaterialConcept>{0} {1} of {2}</UET_Naming_Pattern_MaterialConcept>
+
+    <!-- {0}: possessive owner, {1}: item -->
+    <UET_Naming_Pattern_OwnerItem>{0} {1}</UET_Naming_Pattern_OwnerItem>
+
+    <!-- {0}: possessive owner, {1}: trait adjective, {2}: item -->
+    <UET_Naming_Pattern_OwnerAdjective>{0} {1} {2}</UET_Naming_Pattern_OwnerAdjective>
+
+    <!-- {0}: possessive owner, {1}: material, {2}: item, {3}: trait concept -->
+    <UET_Naming_Pattern_OwnerMaterialConcept>{0} {1} {2} of {3}</UET_Naming_Pattern_OwnerMaterialConcept>
+
+    <!-- {0}: trait adjective, {1}: item -->
+    <UET_Naming_Pattern_DefiniteAdjective>The {0} {1}</UET_Naming_Pattern_DefiniteAdjective>
+
+    <!-- {0}: neutral noun -->
+    <UET_Naming_Pattern_DefiniteNeutral>The {0}</UET_Naming_Pattern_DefiniteNeutral>
+
+    <!-- {0}: possessive owner, {1}: neutral noun -->
+    <UET_Naming_Pattern_OwnerNeutral>{0} {1}</UET_Naming_Pattern_OwnerNeutral>
+
+</LanguageData>

@@ -55,9 +55,10 @@ namespace UniqueEquipmentTraits.Effects
             if (result.totalDamageDealt > 0f)
             {
                 context.Report(
-                    $"{context.Attacker.LabelShort} inflicted corrosive damage on " +
-                    $"{victim.LabelShort}'s chassis, dealing " +
-                    $"{result.totalDamageDealt:F1} damage.");
+                    "UET_Message_CorrosiveMechanoidDamage".Translate(
+                        context.Attacker.LabelShort,
+                        victim.LabelShort,
+                        result.totalDamageDealt.ToString("F1")));
             }
         }
 
@@ -231,10 +232,13 @@ namespace UniqueEquipmentTraits.Effects
                     hpBefore - actualDamage;
 
                 context.Report(
-                    $"{context.Attacker.LabelShort} corroded " +
-                    $"{victim.LabelShort}'s {item.LabelShort}, dealing " +
-                    $"{actualDamage} durability damage " +
-                    $"({hpBefore} → {item.HitPoints} HP).");
+                    "UET_Message_CorrosiveEquipmentDamage".Translate(
+                        context.Attacker.LabelShort,
+                        victim.LabelShort,
+                        item.LabelShort,
+                        actualDamage,
+                        hpBefore,
+                        item.HitPoints));
 
                 if (item.HitPoints <= 0 &&
                     !item.Destroyed)
