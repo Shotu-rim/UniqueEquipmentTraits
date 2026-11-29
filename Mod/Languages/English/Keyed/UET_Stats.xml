@@ -58,6 +58,7 @@
 	<!-- Psychic sensitivity -->
 	<UET_Stat_PsychicSensitivity>Psychic sensitivity: {0}%</UET_Stat_PsychicSensitivity>
 	<UET_Stat_TargetPsychicSensitivity>Target psychic sensitivity: {0}%</UET_Stat_TargetPsychicSensitivity>
+	<UET_Stat_MeditationFocusGain>Meditation psyfocus gain: +{0}%</UET_Stat_MeditationFocusGain>
 	<!-- Stat explanations -->
 	<UET_Stat_ExplanationBonus>{0}: +{1}%</UET_Stat_ExplanationBonus>
 	<!-- Melee combat -->

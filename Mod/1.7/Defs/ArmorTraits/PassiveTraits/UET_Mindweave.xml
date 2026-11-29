@@ -3,10 +3,12 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Mindweave</defName>
         <label>mindweave</label>
-        <description>An intricate network of psionically attuned fibers helps dissipate neural heat, allowing the wearer to recover more quickly from the strain of psychic abilities.</description>
+        <description>Psionically attuned fibers improve neural heat recovery and increase psyfocus gained through meditation.</description>
         <activationType>Passive</activationType>
-        <masterworkNeuralHeatRecoveryBonus>0.15</masterworkNeuralHeatRecoveryBonus>
-        <legendaryNeuralHeatRecoveryBonus>0.30</legendaryNeuralHeatRecoveryBonus>
+        <masterworkNeuralHeatRecoveryBonus>0.05</masterworkNeuralHeatRecoveryBonus>
+        <legendaryNeuralHeatRecoveryBonus>0.08</legendaryNeuralHeatRecoveryBonus>
+        <masterworkMeditationFocusGainBonus>0.10</masterworkMeditationFocusGainBonus>
+        <legendaryMeditationFocusGainBonus>0.15</legendaryMeditationFocusGainBonus>
         <commonality>0.05</commonality>
         <canGenerateAlone>true</canGenerateAlone>
         <allowedCategories>

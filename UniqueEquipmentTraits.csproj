@@ -76,6 +76,7 @@
     <Compile Include="Armor\ActivateEffects\MindCleansing\ArmorTraitMindCleansingUtility.cs" />
     <Compile Include="Armor\ActivateEffects\NeuralDeafness\ArmorTraitSilenceGizmo.cs" />
     <Compile Include="Armor\ActivateEffects\NeuralDeafness\ArmorTraitSilenceUtility.cs" />
+    <Compile Include="Armor\ActivateEffects\NeuralDeafness\Hediff_Silence.cs" />
     <Compile Include="Armor\ActivateEffects\Oppression\ArmorTraitOppressionGizmo.cs" />
     <Compile Include="Armor\ActivateEffects\Oppression\ArmorTraitOppressionUtility.cs" />
     <Compile Include="Armor\ActivateEffects\Oppression\Hediff_Oppression.cs" />
@@ -142,6 +143,8 @@
     <Compile Include="Armor\ArmorTraitCoverage.cs" />
     <Compile Include="Armor\ActivateEffects\NeuralDeafness\ArmorTraitNeuralDeafnessUtility.cs" />
     <Compile Include="Armor\ActivateEffects\NeuralDeafness\Patch_StatWorker_NeuralDeafness.cs" />
+    <Compile Include="Armor\PassiveEffects\Mindweave\ArmorTraitMeditationUtility.cs" />
+    <Compile Include="Armor\PassiveEffects\Mindweave\StatPart_Mindweave.cs" />
     <Compile Include="Armor\PassiveEffects\Neutrality\ArmorTraitNeutralityUtility.cs" />
     <Compile Include="Armor\PassiveEffects\Craftsmanship\ArmorTraitCraftsmanshipUtility.cs" />
     <Compile Include="Armor\PassiveEffects\Empowered\ArmorTraitCapacityUtility.cs" />

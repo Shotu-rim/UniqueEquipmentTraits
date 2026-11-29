@@ -196,35 +196,57 @@ namespace UniqueEquipmentTraits.Core.Armor
                     }
                 }
 
+                // Neural heat recovery and meditation focus gain
                 if (trait.masterworkNeuralHeatRecoveryBonus > 0f ||
-                    trait.legendaryNeuralHeatRecoveryBonus > 0f)
+                    trait.legendaryNeuralHeatRecoveryBonus > 0f ||
+                    trait.masterworkMeditationFocusGainBonus > 0f ||
+                    trait.legendaryMeditationFocusGainBonus > 0f)
                 {
                     QualityCategory quality;
 
                     if (parent.TryGetQuality(out quality))
                     {
                         float recoveryBonus = 0f;
+                        float meditationBonus = 0f;
 
                         if (quality == QualityCategory.Masterwork)
                         {
                             recoveryBonus =
                                 trait.masterworkNeuralHeatRecoveryBonus;
+
+                            meditationBonus =
+                                trait.masterworkMeditationFocusGainBonus;
                         }
                         else if (quality == QualityCategory.Legendary)
                         {
                             recoveryBonus =
                                 trait.legendaryNeuralHeatRecoveryBonus;
+
+                            meditationBonus =
+                                trait.legendaryMeditationFocusGainBonus;
                         }
 
-                        if (recoveryBonus > 0f)
+                        if (recoveryBonus > 0f || meditationBonus > 0f)
                         {
                             description.AppendLine();
 
-                            description.AppendLine(
-                                "UET_Stat_NeuralHeatRecovery".Translate(
-                                    (recoveryBonus * 100f).ToString("0.##"))
-                                .ToString()
-                                .Colorize(ColorLibrary.Green));
+                            if (recoveryBonus > 0f)
+                            {
+                                description.AppendLine(
+                                    "UET_Stat_NeuralHeatRecovery".Translate(
+                                        (recoveryBonus * 100f).ToString("0.##"))
+                                    .ToString()
+                                    .Colorize(ColorLibrary.Green));
+                            }
+
+                            if (meditationBonus > 0f)
+                            {
+                                description.AppendLine(
+                                    "UET_Stat_MeditationFocusGain".Translate(
+                                        (meditationBonus * 100f).ToString("0.##"))
+                                    .ToString()
+                                    .Colorize(ColorLibrary.Green));
+                            }
                         }
                     }
                 }

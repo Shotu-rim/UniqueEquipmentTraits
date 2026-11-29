@@ -152,6 +152,8 @@
 	<UET_Armor_Hasted_Label>Hasted</UET_Armor_Hasted_Label>
 	<!-- Productivity -->
 	<UET_Armor_Productivity_Label>Productivity</UET_Armor_Productivity_Label>
+	<!-- Mindweave -->
+	<UET_Armor_Mindweave_Label>Mindweave</UET_Armor_Mindweave_Label>
 	<!-- Misc -->
 	<UET_Armor_MindCleansing_ParalysisTime>Paralysis duration: {0}</UET_Armor_MindCleansing_ParalysisTime>
 	<UET_Armor_StunningPulse_AdaptationTime>Adaptation duration: {0}</UET_Armor_StunningPulse_AdaptationTime>

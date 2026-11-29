@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Royalty</li>
+    </mods>
+    <match Class="PatchOperationConditional">
+      <xpath>Defs/StatDef[defName="MeditationFocusGain"]/parts</xpath>
+      <match Class="PatchOperationAdd">
+        <xpath>Defs/StatDef[defName="MeditationFocusGain"]/parts</xpath>
+        <value>
+          <li Class="UniqueEquipmentTraits.Core.Armor.StatPart_Mindweave" />
+        </value>
+      </match>
+      <nomatch Class="PatchOperationAdd">
+        <xpath>Defs/StatDef[defName="MeditationFocusGain"]</xpath>
+        <value>
+          <parts>
+            <li Class="UniqueEquipmentTraits.Core.Armor.StatPart_Mindweave" />
+          </parts>
+        </value>
+      </nomatch>
+    </match>
+  </Operation>
+</Patch>

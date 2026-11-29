@@ -52,6 +52,9 @@ namespace UniqueEquipmentTraits.Core.Armor
         // Passive neural heat recovery configuration
         public float masterworkNeuralHeatRecoveryBonus = 0f;
         public float legendaryNeuralHeatRecoveryBonus = 0f;
+        // Passive meditation focus gain configuration
+        public float masterworkMeditationFocusGainBonus = 0f;
+        public float legendaryMeditationFocusGainBonus = 0f;
         // Passive illness handlers
         public float masterworkImmunityGainBonus = 0f;
         public float legendaryImmunityGainBonus = 0f;
