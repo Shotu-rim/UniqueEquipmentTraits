@@ -177,7 +177,7 @@
 	<UET_Armor_StunningPulse_AdaptationTime>Adaptation duration: {0}</UET_Armor_StunningPulse_AdaptationTime>
 	<UET_Armor_Overdrive_ExhaustionTime>Exhaustion duration: {0}</UET_Armor_Overdrive_ExhaustionTime>
 
-<UET_Armor_Berserk_BaseTime>Base duration: {0}</UET_Armor_Berserk_BaseTime>
+<UET_Armor_Berserk_BaseTime>Base duration: {0} (100% psychic sensitivity)</UET_Armor_Berserk_BaseTime>
 
 <UET_Armor_Berserk_MaxTime>Maximum duration: {0}</UET_Armor_Berserk_MaxTime>
 	

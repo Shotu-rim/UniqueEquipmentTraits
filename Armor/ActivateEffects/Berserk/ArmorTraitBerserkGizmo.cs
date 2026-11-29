@@ -18,6 +18,11 @@ namespace UniqueEquipmentTraits.Core.Armor
 
             ArmorTraitState state = comp.State;
 
+            int baseDurationTicks =
+                ArmorTraitBerserkUtility.GetDurationTicks(
+                    quality,
+                    1f);
+
             // Confirmed vanilla Royalty Berserk icon.
             Texture2D icon =
                 ContentFinder<Texture2D>.Get(
@@ -38,10 +43,9 @@ namespace UniqueEquipmentTraits.Core.Armor
                     "UET_Armor_Berserk_Effect".Translate()
                     + "\n\n" +
 
-                    "UET_Armor_Berserk_BaseDuration".Translate(
-                        quality == QualityCategory.Legendary
-                            ? 30
-                            : 20)
+                    "UET_Armor_Berserk_BaseTime".Translate(
+                        UETTimeUtility.FormatTicks(
+                            baseDurationTicks))
                     + "\n" +
 
                     "UET_Armor_Berserk_Scaling".Translate(200)
