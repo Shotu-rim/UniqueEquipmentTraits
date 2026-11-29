@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Marksmanship</defName>
         <label>marksmanship</label>
-        <description>Originally developed for elite military units, this armor incorporates advanced targeting assistance and combat coordination systems. Its sophisticated technology sharpens the wearer's shooting instincts, allowing them to handle ranged weapons with exceptional precision and confidence.</description>
+        <description>Originally developed for elite military units, this armor incorporates advanced targeting systems that sharpen the wearer's shooting instincts and improve precision in combat.</description>
         <activationType>Passive</activationType>
         <boostedSkill>Shooting</boostedSkill>
         <masterworkSkillBonus>1</masterworkSkillBonus>

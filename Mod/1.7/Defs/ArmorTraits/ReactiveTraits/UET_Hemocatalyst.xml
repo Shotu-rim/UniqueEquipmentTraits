@@ -3,7 +3,7 @@
 	<UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
 		<defName>UET_Hemocatalyst</defName>
 		<label>hemocatalyst</label>
-		<description>A sophisticated network of bioresponsive conduits woven into the armor's protective layers. Designed to harness the physiological trauma of incoming injuries, these specialized systems convert the wearer's suffering into psychic energy, replenishing their mental reserves as wounds are sustained.</description>
+		<description>A network of bioresponsive conduits woven into the armor's protective layers harnesses the trauma of incoming injuries. These systems convert the wearer's suffering into psychic energy, replenishing their mental reserves with each wound sustained.</description>
 		<activationType>Reactive</activationType>
 		<usesCharges>true</usesCharges>
 		<cooldownTicks>0</cooldownTicks>

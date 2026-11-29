@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Eloquence</defName>
         <label>eloquence</label>
-        <description>Originally developed for diplomats and negotiators navigating the intricate politics of glitterworld societies, this armor heightens the wearer's social intuition and command of language. Subtle gestures, unspoken intentions, and the delicate nuances of conversation become remarkably clear, allowing even the most difficult encounters to unfold with an almost effortless sense of confidence and persuasion.</description>
+        <description>Developed for diplomats navigating the intricate politics of glitterworld societies, this armor sharpens the wearer's social intuition and command of language. Subtle gestures and unspoken intentions become instinctively clear, making even difficult negotiations seem effortless.</description>
         <activationType>Passive</activationType>
         <boostedSkill>Social</boostedSkill>
         <masterworkSkillBonus>1</masterworkSkillBonus>

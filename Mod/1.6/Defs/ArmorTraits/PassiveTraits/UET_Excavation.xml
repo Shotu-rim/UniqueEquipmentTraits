@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Excavation</defName>
         <label>excavation</label>
-        <description>Originally developed for deep-core mining operations on distant industrial worlds, this armor enhances the wearer's geological intuition and precision when working with even the most stubborn materials. Hidden fractures and mineral formations become almost instinctively recognizable, allowing experienced miners to uncover the riches buried beneath the surface with remarkable efficiency.</description>
+        <description>Originally developed for deep-core mining on distant industrial worlds, this armor enhances the wearer's geological intuition and precision. Hidden fractures and mineral formations become almost instinctively recognizable, revealing riches buried deep beneath the surface.</description>
         <activationType>Passive</activationType>
         <boostedSkill>Mining</boostedSkill>
         <masterworkSkillBonus>1</masterworkSkillBonus>

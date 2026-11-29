@@ -3,7 +3,7 @@
   <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
     <defName>UET_ToxicCloud</defName>
     <label>toxic cloud</label>
-    <description>An integrated toxic gas dispersal system capable of releasing concentrated clouds of poisonous fumes at a distance. The system generates ordinary toxic gas that spreads naturally through the environment, allowing the wearer to contaminate terrain, enclosed spaces, and occupied locations without directly applying toxins to targets. Superior craftsmanship increases its effective range and charge capacity.</description>
+    <description>An integrated gas dispersal system releases clouds of poisonous fumes at a distance. The gas spreads naturally through the environment, contaminating its surroundings rather than directly poisoning targets. Superior craftsmanship extends its effective range and increases charge capacity.</description>
     <activationType>Activated</activationType>
     <usesCharges>true</usesCharges>
     <cooldownTicks>600</cooldownTicks>

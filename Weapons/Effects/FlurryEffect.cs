@@ -166,7 +166,7 @@ namespace UniqueEquipmentTraits.Effects
             if (def == null)
             {
                 Log.WarningOnce(
-                    "[UET Flurry] Nie znaleziono HediffDef: " +
+                    "[UET Flurry] Missing HediffDef: " +
                     FlurryHediffDefName,
                     17360421);
                 return;

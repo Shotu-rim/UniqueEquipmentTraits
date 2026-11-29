@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_CulinaryMastery</defName>
         <label>culinary mastery</label>
-        <description>Inspired by the culinary traditions of glitterworld societies, this armor heightens the wearer's sense of taste, precision, and instinctive understanding of food preparation. Even the humblest ingredients seem to reveal hidden possibilities, allowing a skilled cook to transform ordinary meals into creations worthy of the finest dining halls among the stars.</description>
+        <description>Inspired by glitterworld culinary traditions, this armor sharpens the wearer's culinary instincts. Even the humblest ingredients can become dishes worthy of the finest dining halls among the stars.</description>
         <activationType>Passive</activationType>
         <boostedSkill>Cooking</boostedSkill>
         <masterworkSkillBonus>1</masterworkSkillBonus>

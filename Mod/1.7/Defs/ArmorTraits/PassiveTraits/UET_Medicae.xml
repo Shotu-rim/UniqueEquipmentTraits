@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Medicae</defName>
         <label>medicae</label>
-        <description>A rare achievement of glitterworld medical engineering, this armor was developed for physicians entrusted with lives that even the finest medicine could not always save. Its presence grants the wearer an uncanny clarity of judgment and an almost instinctive grasp of the fragile boundary between life and death. In the operating rooms of distant worlds, such precision was once considered the difference between a skilled surgeon and a miracle worker.</description>
+        <description>A rare achievement of glitterworld medical engineering, this armor grants its wearer an instinctive understanding of the fragile boundary between life and death. Its precision can turn a skilled physician into a miracle worker.</description>
         <activationType>Passive</activationType>
         <boostedSkill>Medicine</boostedSkill>
         <legendaryOnly>true</legendaryOnly>

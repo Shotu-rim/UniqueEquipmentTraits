@@ -3,7 +3,8 @@
   <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
     <defName>UET_StunningPulse</defName>
     <label>stunning pulse</label>
-    <description>An integrated neural disruption system capable of delivering a focused stunning pulse to a single target at a distance. The pulse temporarily incapacitates the target without inflicting physical damage. Repeated exposure causes temporary adaptation, preventing subsequent pulses from stunning the same target until the adaptation expires.</description>
+    <description>An integrated neural disruptor delivers a focused pulse at a distance, temporarily incapacitating a single target without physical harm. The affected nervous system develops temporary resistance, preventing further stuns until the adaptation fades.</description>
+
     <activationType>Activated</activationType>
     <usesCharges>true</usesCharges>
     <cooldownTicks>600</cooldownTicks>

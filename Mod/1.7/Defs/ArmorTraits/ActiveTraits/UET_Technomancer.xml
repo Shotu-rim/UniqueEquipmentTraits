@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Technomancer</defName>
         <label>technomancer</label>
-        <description>An advanced network of mechanoid command processors and signal amplifiers woven into the armor allows its wearer to synchronize nearby mechanitor-controlled machines. When activated, the system releases a powerful coordination pulse that temporarily enhances the mobility and precision of allied mechanoids. The finest examples of this technology can sustain stronger signals over greater distances, turning an ordinary mechanical workforce into a highly coordinated collective.</description>
+        <description>Integrated command processors and signal amplifiers release a coordination pulse, temporarily enhancing the mobility and precision of nearby mechanitor-controlled mechanoids. Superior craftsmanship enables stronger signals over greater distances, transforming an ordinary mechanical workforce into a highly coordinated collective.</description>
         <activationType>Activated</activationType>
         <usesCharges>true</usesCharges>
         <cooldownTicks>600</cooldownTicks>

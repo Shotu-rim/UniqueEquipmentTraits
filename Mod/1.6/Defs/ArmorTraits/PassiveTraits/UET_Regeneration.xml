@@ -3,7 +3,7 @@
 	<UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
 		<defName>UET_Regeneration</defName>
 		<label>regeneration</label>
-		<description>Woven into the fabric of this equipment is an intricate network of microscopic repair systems, originally developed for sustaining soldiers through prolonged combat. These autonomous mechanisms continuously monitor the wearer's physical condition, deploying specialized medical nanites to damaged tissue and accelerating the body's natural healing processes. Even severe wounds can gradually mend under their tireless care, as the silent machinery works beneath the surface to keep its wearer alive and fighting.</description>
+		<description>Originally developed to sustain soldiers through prolonged combat, this equipment contains a network of microscopic repair systems. Medical nanites continuously mend damaged tissue, silently working to keep the wearer alive and fighting.</description>
 		<activationType>Passive</activationType>
 		<masterworkRegenerationInterval>30</masterworkRegenerationInterval>
 		<legendaryRegenerationInterval>15</legendaryRegenerationInterval>

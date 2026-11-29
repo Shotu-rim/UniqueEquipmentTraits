@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Cognition</defName>
         <label>cognition</label>
-        <description>Developed in the research enclaves of advanced glitterworld societies, this armor enhances the wearer's cognitive awareness and capacity for complex reasoning. Intricate theories become easier to grasp, seemingly unrelated discoveries reveal hidden connections, and problems that once demanded years of study begin to yield to moments of extraordinary insight.</description>
+        <description>Developed in glitterworld research enclaves, this armor enhances the wearer's cognitive abilities. Complex theories become intuitive, hidden connections emerge, and problems that once demanded years of study yield to moments of extraordinary insight.</description>
         <activationType>Passive</activationType>
         <boostedSkill>Intellectual</boostedSkill>
         <masterworkSkillBonus>1</masterworkSkillBonus>

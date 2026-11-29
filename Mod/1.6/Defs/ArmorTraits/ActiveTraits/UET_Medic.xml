@@ -3,7 +3,7 @@
   <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
     <defName>UET_Medic</defName>
     <label>medic</label>
-    <description>An integrated nanomedical repair system equipped with a reservoir of programmable therapeutic nanites. Upon activation, the system transfers a concentrated dose of nanites into a selected organism, where they identify damaged tissue and initiate localized cellular reconstruction.</description>
+    <description>An integrated nanomedical repair system houses a reservoir of programmable therapeutic nanites. Upon activation, they are delivered into a selected organism, where they identify damaged tissue and initiate localized cellular reconstruction.</description>
     <activationType>Activated</activationType>
     <usesCharges>true</usesCharges>
     <cooldownTicks>600</cooldownTicks>

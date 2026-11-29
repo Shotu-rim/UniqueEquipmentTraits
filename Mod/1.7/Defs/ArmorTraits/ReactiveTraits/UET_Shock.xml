@@ -3,7 +3,7 @@
 	<UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
 		<defName>UET_Shock</defName>
 		<label>shock</label>
-		<description>A sophisticated network of conductive filaments and neural disruptors woven into the armor's structure. When disturbed by physical impact, the system unleashes a concentrated electrical surge designed to overwhelm the nervous system of anyone unfortunate enough to make contact.</description>
+		<description>Conductive filaments and neural disruptors woven into the armor's structure react to physical impacts. The system may unleash a concentrated electrical surge, overwhelming the nervous system of anyone unfortunate enough to strike it.</description>
 		<activationType>Reactive</activationType>
 		<usesCharges>true</usesCharges>
 		<cooldownTicks>0</cooldownTicks>

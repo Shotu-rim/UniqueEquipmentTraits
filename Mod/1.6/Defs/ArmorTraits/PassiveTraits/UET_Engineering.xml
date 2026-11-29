@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Engineering</defName>
         <label>engineering</label>
-        <description>Originally developed for engineers working in the hostile environments of distant frontier worlds, this armor enhances the wearer's spatial awareness and structural intuition. Complex assemblies become easier to comprehend, while even the most ambitious constructions seem to take shape with remarkable precision and confidence.</description>
+        <description>Developed for engineers on hostile frontier worlds, this armor enhances the wearer's spatial awareness and structural intuition. Complex assemblies become intuitive, and even ambitious constructions take shape with remarkable precision.</description>
         <activationType>Passive</activationType>
         <boostedSkill>Construction</boostedSkill>
         <masterworkSkillBonus>1</masterworkSkillBonus>

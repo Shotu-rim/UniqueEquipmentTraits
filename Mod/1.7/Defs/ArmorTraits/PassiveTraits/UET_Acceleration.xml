@@ -3,7 +3,7 @@
 	<UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
 		<defName>UET_Acceleration</defName>
 		<label>acceleration</label>
-		<description>Integrated into this equipment is an advanced network of kinetic actuators and neural-response enhancers, designed to synchronize the wearer's movements with extraordinary precision. By anticipating muscular impulses and assisting each motion at precisely the right moment, these systems allow a skilled fighter to unleash a relentless succession of strikes with seemingly effortless fluidity. To an untrained observer, the wearer's movements appear almost unnaturally fast, as though the world around them has begun to slow down.</description>
+		<description>Advanced kinetic actuators and neural-response enhancers synchronize with the wearer's movements, enabling a relentless succession of strikes. To an observer, the wearer moves with unnatural speed, as though the world around them has begun to slow down.</description>
 		<commonality>0.05</commonality>
 		<canGenerateAlone>true</canGenerateAlone>
 		<activationType>Passive</activationType>

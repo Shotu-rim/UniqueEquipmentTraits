@@ -3,7 +3,7 @@
   <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
     <defName>UET_Oppression</defName>
     <label>oppression</label>
-    <description>An integrated nanite dispersal system designed to interfere with a target's motor functions. The nanites temporarily disrupt movement and combat coordination, reducing both movement and attack speed. The effect gradually wears off as the nanites lose their effectiveness. Larger and heavier targets are more resistant to the disruption, while worn equipment provides additional protection.</description>
+    <description>An integrated dispersal system releases programmable nanites that disrupt motor functions and combat coordination, slowing movement and attacks. Their influence gradually fades as the nanites lose effectiveness. Larger and heavier targets are more resistant to the disruption, while worn equipment provides additional protection.</description>
     <activationType>Activated</activationType>
     <usesCharges>true</usesCharges>
     <cooldownTicks>600</cooldownTicks>

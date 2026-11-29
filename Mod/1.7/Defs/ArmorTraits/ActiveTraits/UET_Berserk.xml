@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Berserk</defName>
         <label>berserk</label>
-        <description>A sophisticated neural manipulation system allows the wearer to induce violent psychosis in a chosen target, driving them into an uncontrollable frenzy. The effect's duration depends on the target's psychic sensitivity, while superior craftsmanship enhances its potency. Using this ability against members of non-hostile factions may have severe diplomatic consequences.</description>
+        <description>An advanced neural manipulation system drives a chosen target into an uncontrollable frenzy. Its duration depends on psychic sensitivity, while superior craftsmanship enhances its potency. Targeting members of non-hostile factions may have severe diplomatic consequences.</description>
         <activationType>Activated</activationType>
         <usesCharges>true</usesCharges>
         <cooldownTicks>600</cooldownTicks>

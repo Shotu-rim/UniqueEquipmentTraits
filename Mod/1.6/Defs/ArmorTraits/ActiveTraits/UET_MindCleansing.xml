@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_MindCleansing</defName>
         <label>mind cleansing</label>
-        <description>An advanced neural purification system capable of instantly dissipating all accumulated neural heat. Activating the system temporarily shuts down the wearer's motor functions, leaving them completely helpless until neural activity stabilizes. Superior craftsmanship reduces both the paralysis duration and the system's recovery time.</description>
+        <description>An advanced neural purification system instantly dissipates all accumulated neural heat at the cost of temporarily shutting down the wearer's motor functions. Superior craftsmanship shortens both the resulting paralysis and the system's recovery time.</description>
         <activationType>Activated</activationType>
         <usesCharges>false</usesCharges>
         <cooldownTicks>600</cooldownTicks>

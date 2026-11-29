@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Resilient</defName>
         <label>resilient</label>
-        <description>Forged to preserve life in the harshest conditions, this armor strengthens the wearer's natural defenses against disease and infection. Its protective properties accelerate the development of immunity while reducing the likelihood of contracting illnesses, allowing the wearer to endure ailments that might overwhelm others.</description>
+        <description>Forged to preserve life in the harshest conditions, this armor strengthens the wearer's natural defenses against disease and infection, accelerating immunity development and reducing susceptibility to illness.</description>
         <activationType>Passive</activationType>
         <masterworkImmunityGainBonus>0.10</masterworkImmunityGainBonus>
         <legendaryImmunityGainBonus>0.20</legendaryImmunityGainBonus>

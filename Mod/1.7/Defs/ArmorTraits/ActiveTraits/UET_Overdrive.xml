@@ -3,7 +3,7 @@
   <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
     <defName>UET_Overdrive</defName>
     <label>overdrive</label>
-    <description>An experimental combat augmentation system that pushes the wearer's physical capabilities beyond their natural limits. A network of neural accelerators and synthetic muscle stimulators synchronizes with the nervous system, allowing the body to respond with extraordinary speed and precision. However, the immense physiological strain places a heavy burden on the wearer, leaving their body severely exhausted once the system disengages.</description>
+    <description>An experimental combat augmentation system pushes the wearer's physical capabilities beyond their natural limits. Neural accelerators and synthetic muscle stimulators enable extraordinary speed and precision, but the immense physiological strain leaves the wearer severely exhausted once the system disengages.</description>
     <activationType>Activated</activationType>
     <usesCharges>true</usesCharges>
     <cooldownTicks>600</cooldownTicks>

@@ -21,7 +21,7 @@ namespace UniqueEquipmentTraits.Effects
             if (victim.Dead || victim.health == null)
                 return;
 
-            // Infernal nie działa na mechanoidy.
+            // No effect on mechanoids
             if (victim.RaceProps == null ||
                 victim.RaceProps.IsMechanoid)
                 return;

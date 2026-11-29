@@ -3,7 +3,7 @@
   <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
     <defName>UET_Systemshock</defName>
     <label>systemshock</label>
-    <description>An integrated electromagnetic disruption array designed to overload electronic control systems. By releasing a concentrated pulse of electromagnetic energy, the system interferes with sensitive circuitry, neural interfaces and mechanized components. Although highly effective against advanced machinery, its indiscriminate discharge poses a significant risk to nearby allies and other electronic systems.</description>
+    <description>An integrated electromagnetic disruption array unleashes a concentrated pulse that overwhelms sensitive circuitry, neural interfaces, and mechanized components. Devastating against advanced machinery, its indiscriminate discharge also poses a threat to nearby allies and electronic systems.</description>
     <activationType>Activated</activationType>
     <usesCharges>true</usesCharges>
     <cooldownTicks>600</cooldownTicks>

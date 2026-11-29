@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_Hasted</defName>
         <label>hasted</label>
-        <description>Equipped with sophisticated motion-assistance systems, this armor enhances the wearer's mobility through precisely coordinated mechanical impulses and adaptive kinetic regulators. Its advanced mechanisms compensate for the weight of heavier equipment, allowing the wearer to move with remarkable speed and fluidity.</description>
+        <description>Adaptive kinetic regulators synchronize with the wearer's movements, enhancing mobility through precisely timed mechanical impulses. These systems compensate for the weight of heavy equipment, allowing the wearer to move with remarkable speed and fluidity.</description>
         <activationType>Passive</activationType>
         <masterworkMoveSpeedBonus>0.10</masterworkMoveSpeedBonus>
         <legendaryMoveSpeedBonus>0.15</legendaryMoveSpeedBonus>

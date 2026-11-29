@@ -3,7 +3,7 @@
   <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
     <defName>UET_Kindle</defName>
     <label>kindle</label>
-    <description>An integrated ignition system capable of starting fires at a distance. The system generates ordinary flames on flammable surfaces, allowing the wearer to ignite terrain, objects, and occupied locations without directly setting targets ablaze. Superior craftsmanship increases its effective range and charge capacity.</description>
+    <description>An integrated remote ignition system allows the wearer to kindle flames on flammable surfaces without directly setting targets ablaze. Superior craftsmanship extends its effective range and increases charge capacity.</description>
     <activationType>Activated</activationType>
     <usesCharges>true</usesCharges>
     <cooldownTicks>600</cooldownTicks>

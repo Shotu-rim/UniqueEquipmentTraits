@@ -3,7 +3,7 @@
     <UniqueEquipmentTraits.Core.Armor.ArmorTraitDef>
         <defName>UET_ThermalVent</defName>
         <label>thermal vent</label>
-        <description>An integrated network of thermal and pressure nanite regulators embedded within the armor's protective layers. When the wearer sustains an injury, these systems may release a violent burst of superheated air, scorching nearby creatures regardless of allegiance. The wearer remains protected from the discharge.</description>
+        <description>Thermal and pressure-regulating nanites embedded within the armor react to injuries sustained by the wearer. They may unleash a violent burst of superheated air, scorching nearby creatures regardless of allegiance while leaving the wearer unharmed.</description>
         <activationType>Reactive</activationType>
         <usesCharges>false</usesCharges>
         <cooldownTicks>900</cooldownTicks>
