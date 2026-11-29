@@ -28,8 +28,6 @@
 	<!-- Health -->
 	<UET_Stat_ImmunityGain>Immunity gain: +{0}%</UET_Stat_ImmunityGain>
 	<UET_Stat_DiseaseRisk>Disease risk: -{0}% (relative)</UET_Stat_DiseaseRisk>
-	<UET_Stat_Regeneration>Regeneration: +{0} HP/min</UET_Stat_Regeneration>
-	<UET_Stat_HealingInterval>Healing interval: {0} s</UET_Stat_HealingInterval>
 	<UET_Stat_CapacityBonus>Capacities: +{0}% (relative)</UET_Stat_CapacityBonus>
 	<!-- Psychic -->
 	<UET_Stat_NeuralHeatRecovery>Neural heat recovery: +{0}%</UET_Stat_NeuralHeatRecovery>
@@ -44,34 +42,30 @@
 	<UET_Stat_ImmunityReduction>{0}: {1}% reduction</UET_Stat_ImmunityReduction>
 	<UET_Stat_ImmunityProtection>Protects the wearer and this apparel.</UET_Stat_ImmunityProtection>
 	<UET_Stat_ImmunityNoStack>Only the strongest matching immunity applies to the wearer.</UET_Stat_ImmunityNoStack>
-	    <!-- Stun -->
-    <UET_Stat_StunChance>Stun chance: {0}%</UET_Stat_StunChance>
-    <UET_Stat_StunDuration>Stun duration: {0} s</UET_Stat_StunDuration>
-	    <!-- Disarm -->
-    <UET_Stat_DisarmChance>Disarm chance: {0}%</UET_Stat_DisarmChance>
-	    <!-- Capacity penalties -->
-    <UET_Stat_MovingPenalty>Moving: -{0} pp</UET_Stat_MovingPenalty>
-    <UET_Stat_ManipulationPenalty>Manipulation: -{0} pp</UET_Stat_ManipulationPenalty>
-	    <!-- Capacity bonuses -->
-    <UET_Stat_MovingBonus>Moving: +{0}%</UET_Stat_MovingBonus>
-    <UET_Stat_ManipulationBonus>Manipulation: +{0}%</UET_Stat_ManipulationBonus>
-	    <!-- Bleeding -->
-    <UET_Stat_BleedingMultiplier>Bleeding multiplier: x{0}</UET_Stat_BleedingMultiplier>
-    <UET_Stat_BleedingIncrease>Bleeding increase: +{0}%</UET_Stat_BleedingIncrease>
-	    <!-- Psychic sensitivity -->
-    <UET_Stat_PsychicSensitivity>Psychic sensitivity: {0}%</UET_Stat_PsychicSensitivity>
-    <UET_Stat_TargetPsychicSensitivity>Target psychic sensitivity: {0}%</UET_Stat_TargetPsychicSensitivity>
-    <!-- Stat explanations -->
-    <UET_Stat_ExplanationBonus>{0}: +{1}%</UET_Stat_ExplanationBonus>
-	    <!-- Melee combat -->
-    <UET_Stat_MeleeAttackSpeed>Melee attack speed: +{0}%</UET_Stat_MeleeAttackSpeed>
-    <UET_Stat_MeleeDamagePenalty>Melee damage: -{0}%</UET_Stat_MeleeDamagePenalty>
-	    <UET_Stat_MeleeDodgeBonus>Melee dodge chance: +{0}%</UET_Stat_MeleeDodgeBonus>
-		
-		<UET_Stat_ExplanationPenalty>{0}: -{1}%</UET_Stat_ExplanationPenalty>
-		<UET_Stat_StunTime>Stun duration: {0}</UET_Stat_StunTime>
-		
-		<UET_Stat_RegenerationPerDay>Regeneration: {0} HP/day</UET_Stat_RegenerationPerDay>
-
-<UET_Stat_HealingIntervalTime>Time to restore 1 HP: {0}</UET_Stat_HealingIntervalTime>
+	<!-- Stun -->
+	<UET_Stat_StunChance>Stun chance: {0}%</UET_Stat_StunChance>
+	<!-- Disarm -->
+	<UET_Stat_DisarmChance>Disarm chance: {0}%</UET_Stat_DisarmChance>
+	<!-- Capacity penalties -->
+	<UET_Stat_MovingPenalty>Moving: -{0} pp</UET_Stat_MovingPenalty>
+	<UET_Stat_ManipulationPenalty>Manipulation: -{0} pp</UET_Stat_ManipulationPenalty>
+	<!-- Capacity bonuses -->
+	<UET_Stat_MovingBonus>Moving: +{0}%</UET_Stat_MovingBonus>
+	<UET_Stat_ManipulationBonus>Manipulation: +{0}%</UET_Stat_ManipulationBonus>
+	<!-- Bleeding -->
+	<UET_Stat_BleedingMultiplier>Bleeding multiplier: x{0}</UET_Stat_BleedingMultiplier>
+	<UET_Stat_BleedingIncrease>Bleeding increase: +{0}%</UET_Stat_BleedingIncrease>
+	<!-- Psychic sensitivity -->
+	<UET_Stat_PsychicSensitivity>Psychic sensitivity: {0}%</UET_Stat_PsychicSensitivity>
+	<UET_Stat_TargetPsychicSensitivity>Target psychic sensitivity: {0}%</UET_Stat_TargetPsychicSensitivity>
+	<!-- Stat explanations -->
+	<UET_Stat_ExplanationBonus>{0}: +{1}%</UET_Stat_ExplanationBonus>
+	<!-- Melee combat -->
+	<UET_Stat_MeleeAttackSpeed>Melee attack speed: +{0}%</UET_Stat_MeleeAttackSpeed>
+	<UET_Stat_MeleeDamagePenalty>Melee damage: -{0}%</UET_Stat_MeleeDamagePenalty>
+	<UET_Stat_MeleeDodgeBonus>Melee dodge chance: +{0}%</UET_Stat_MeleeDodgeBonus>
+	<UET_Stat_ExplanationPenalty>{0}: -{1}%</UET_Stat_ExplanationPenalty>
+	<UET_Stat_StunTime>Stun duration: {0}</UET_Stat_StunTime>
+	<UET_Stat_RegenerationPerDay>Regeneration: {0} HP/day</UET_Stat_RegenerationPerDay>
+	<UET_Stat_HealingIntervalTime>Time to restore 1 HP: {0}</UET_Stat_HealingIntervalTime>
 </LanguageData>

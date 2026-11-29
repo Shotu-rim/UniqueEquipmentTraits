@@ -8,177 +8,154 @@
 	<UET_Armor_Thorns_Effect>Reflects melee damage as cut damage.</UET_Armor_Thorns_Effect>
 	<UET_Armor_Thorns_MassScaling>Heavier armor reflects more damage.</UET_Armor_Thorns_MassScaling>
 	<UET_Armor_Thorns_NoChain>Reflected damage cannot trigger Thorns.</UET_Armor_Thorns_NoChain>
-	    <!-- Thermal Vent -->
-    <UET_Armor_ThermalVent_Damage>Burn damage per target: {0}</UET_Armor_ThermalVent_Damage>
-    <UET_Armor_ThermalVent_MaxHitParts>Max body parts hit per target: {0}</UET_Armor_ThermalVent_MaxHitParts>
-    <UET_Armor_ThermalVent_Distribution>Damage is split randomly across external body parts.</UET_Armor_ThermalVent_Distribution>
-    <UET_Armor_ThermalVent_FriendlyFire>Affects allies and enemies, but not the wearer.</UET_Armor_ThermalVent_FriendlyFire>
-	    <!-- Shock -->
-    <UET_Armor_Shock_Effect>Electrical discharge may stun melee attackers.</UET_Armor_Shock_Effect>
-    <UET_Armor_Shock_Restrictions>Cannot affect targets immune or adapted to neural stuns, or already stunned.</UET_Armor_Shock_Restrictions>
-	    <!-- Riposte -->
-    <UET_Armor_Riposte_Effect>May disarm melee attackers, forcing them to drop their primary weapon.</UET_Armor_Riposte_Effect>
-	    <!-- Hemostasis -->
-    <UET_Armor_Hemostasis_Threshold>Bleeding threshold: {0}%</UET_Armor_Hemostasis_Threshold>
-    <UET_Armor_Hemostasis_BaseChance>Base activation chance: {0}%</UET_Armor_Hemostasis_BaseChance>
-    <UET_Armor_Hemostasis_AdditionalChance>Additional chance: +{0} pp per {1}% total bleeding</UET_Armor_Hemostasis_AdditionalChance>
-
-    <UET_Armor_Hemostasis_Trigger>May activate when damage raises total bleeding past a new threshold.</UET_Armor_Hemostasis_Trigger>
-    <UET_Armor_Hemostasis_Effect>Stops bleeding from the worst eligible bleeding wound without healing it.</UET_Armor_Hemostasis_Effect>
-    <UET_Armor_Hemostasis_Reopening>Further damage to the sealed wound may restart bleeding.</UET_Armor_Hemostasis_Reopening>
-	    <!-- Hemocatalyst -->
-    <UET_Armor_Hemocatalyst_FocusGain>Psyfocus restored per injury damage: {0}%</UET_Armor_Hemocatalyst_FocusGain>
-    <UET_Armor_Hemocatalyst_Requirements>Requires an actual injury and missing psyfocus.</UET_Armor_Hemocatalyst_Requirements>
-	    <!-- Aegis -->
-    <UET_Armor_Aegis_Absorption>Damage absorption: 100%</UET_Armor_Aegis_Absorption>
-    <UET_Armor_Aegis_DurabilityCost>Armor durability cost: {0}% of absorbed damage</UET_Armor_Aegis_DurabilityCost>
-
-    <UET_Armor_Aegis_Effect>Absorbed damage consumes armor durability instead of health.</UET_Armor_Aegis_Effect>
-    <UET_Armor_Aegis_Rounding>Durability cost is rounded up (min. 1 HP).</UET_Armor_Aegis_Rounding>
-	    <!-- Overdrive -->
-    <UET_Armor_Overdrive_Ability>Overdrive</UET_Armor_Overdrive_Ability>
-    <UET_Armor_Overdrive_Aftereffect>Exhausted</UET_Armor_Overdrive_Aftereffect>
-    <UET_Armor_Overdrive_ExhaustionDuration>Exhaustion duration: {0} s</UET_Armor_Overdrive_ExhaustionDuration>
-
-    <UET_Armor_Overdrive_Effect>Temporarily boosts movement and attack speed.</UET_Armor_Overdrive_Effect>
-    <UET_Armor_Overdrive_Exhaustion>Causes severe exhaustion when the effect ends.</UET_Armor_Overdrive_Exhaustion>
-    <UET_Armor_Overdrive_Restrictions>Cannot activate during Overdrive or Exhausted.</UET_Armor_Overdrive_Restrictions>
-	    <!-- Overdrive Gizmo -->
-    <UET_Armor_Overdrive_GizmoDesc>Temporarily increases movement and attack speed, followed by severe exhaustion.</UET_Armor_Overdrive_GizmoDesc>
-    <UET_Armor_Overdrive_BlockedByHediff>Overdrive or Exhausted is active.</UET_Armor_Overdrive_BlockedByHediff>
-	    <!-- Technomancer -->
-    <UET_Armor_Technomancer_Ability>Mech Synch</UET_Armor_Technomancer_Ability>
-
-    <UET_Armor_Technomancer_Effect>Emits a synchronization pulse around the wearer.</UET_Armor_Technomancer_Effect>
-    <UET_Armor_Technomancer_Targets>Boosts nearby player-controlled mechanoids assigned to living player mechanitors.</UET_Armor_Technomancer_Targets>
-    <UET_Armor_Technomancer_Multiplicative>Capacity bonuses are multiplicative.</UET_Armor_Technomancer_Multiplicative>
-    <UET_Armor_Technomancer_NoMechanitor>The wearer need not be a mechanitor.</UET_Armor_Technomancer_NoMechanitor>
-    <UET_Armor_Technomancer_NoTargetLimit>No target limit.</UET_Armor_Technomancer_NoTargetLimit>
-    <UET_Armor_Technomancer_NoStack>Reapplication replaces the bonus and refreshes its duration.</UET_Armor_Technomancer_NoStack>
-    <UET_Armor_Technomancer_ChargeCost>Consumes 1 charge per successful activation, regardless of target count.</UET_Armor_Technomancer_ChargeCost>
-    <UET_Armor_Technomancer_EmptyPulse>Empty pulses consume no charges and trigger no cooldown.</UET_Armor_Technomancer_EmptyPulse>
-	    <!-- Technomancer Gizmo -->
-    <UET_Armor_Technomancer_GizmoDesc>Boosts Moving and Manipulation of nearby friendly mechanoids controlled by a mechanitor.</UET_Armor_Technomancer_GizmoDesc>
-	    <!-- Systemshock -->
-    <UET_Armor_Systemshock_Ability>EMP Burst</UET_Armor_Systemshock_Ability>
-    <UET_Armor_Systemshock_Radius>EMP radius: {0} cells</UET_Armor_Systemshock_Radius>
-
-    <UET_Armor_Systemshock_Effect>Releases an EMP at the selected location.</UET_Armor_Systemshock_Effect>
-    <UET_Armor_Systemshock_Adaptation>Uses standard EMP and adaptation mechanics.</UET_Armor_Systemshock_Adaptation>
-    <UET_Armor_Systemshock_NoFalloff>EMP strength does not decrease with distance.</UET_Armor_Systemshock_NoFalloff>
-    <UET_Armor_Systemshock_WallBlock>Walls block the pulse.</UET_Armor_Systemshock_WallBlock>
-    <UET_Armor_Systemshock_FriendlyFire>Can affect allies and the wearer.</UET_Armor_Systemshock_FriendlyFire>
-    <UET_Armor_Systemshock_Goodwill>Hitting neutral or allied mechanoids or pawns with qualifying implants reduces goodwill, even without an EMP effect.</UET_Armor_Systemshock_Goodwill>
-    <UET_Armor_Systemshock_ChargeCost>Consumes 1 charge per activation, even if no targets are affected.</UET_Armor_Systemshock_ChargeCost>
-	    <!-- Systemshock Gizmo -->
-    <UET_Armor_Systemshock_GizmoDesc>Releases an EMP at the selected location, disrupting susceptible targets within its radius.</UET_Armor_Systemshock_GizmoDesc>
-	    <!-- Medic -->
-    <UET_Armor_Medic_Ability>Medic</UET_Armor_Medic_Ability>
-    <UET_Armor_Medic_HealingPool>Healing pool: {0} HP</UET_Armor_Medic_HealingPool>
-
-    <UET_Armor_Medic_Effect>Instantly heals non-permanent injuries on a selected pawn.</UET_Armor_Medic_Effect>
-    <UET_Armor_Medic_Distribution>Heals eligible injuries in random order until the pool is depleted.</UET_Armor_Medic_Distribution>
-    <UET_Armor_Medic_Restrictions>Cannot heal permanent injuries, cure diseases or restore missing body parts.</UET_Armor_Medic_Restrictions>
-    <UET_Armor_Medic_UnusedHealing>Unused healing is lost.</UET_Armor_Medic_UnusedHealing>
-    <UET_Armor_Medic_ChargeCost>Consumes 1 charge upon successful healing.</UET_Armor_Medic_ChargeCost>
-	    <!-- Medic Gizmo -->
-    <UET_Armor_Medic_GizmoDesc>Releases medical nanites to heal injuries on a selected pawn.</UET_Armor_Medic_GizmoDesc>
-	    <!-- Berserk -->
-    <UET_Armor_Berserk_Ability>Berserk</UET_Armor_Berserk_Ability>
-    <UET_Armor_Berserk_BaseDuration>Base duration: {0} s (100% psychic sensitivity)</UET_Armor_Berserk_BaseDuration>
-    <UET_Armor_Berserk_MaxDuration>Max duration: {0} s</UET_Armor_Berserk_MaxDuration>
-
-    <UET_Armor_Berserk_Effect>Forces the target into a berserk mental state.</UET_Armor_Berserk_Effect>
-    <UET_Armor_Berserk_Scaling>Duration scales with target psychic sensitivity, capped at {0}% sensitivity.</UET_Armor_Berserk_Scaling>
-    <UET_Armor_Berserk_Restrictions>Cannot affect mechanoids, psychically deaf or downed pawns, or pawns already in a mental state.</UET_Armor_Berserk_Restrictions>
-    <UET_Armor_Berserk_Goodwill>Targeting members of non-hostile foreign factions may reduce goodwill.</UET_Armor_Berserk_Goodwill>
-	    <!-- Mind Cleansing -->
-    <UET_Armor_MindCleansing_Ability>Mind Cleansing</UET_Armor_MindCleansing_Ability>
-    <UET_Armor_MindCleansing_HeatRemoval>Neural heat removed: 100%</UET_Armor_MindCleansing_HeatRemoval>
-    <UET_Armor_MindCleansing_ParalysisDuration>Paralysis duration: {0} s</UET_Armor_MindCleansing_ParalysisDuration>
-
-    <UET_Armor_MindCleansing_Effect>Instantly removes all neural heat from the wearer.</UET_Armor_MindCleansing_Effect>
-    <UET_Armor_MindCleansing_Paralysis>Temporarily paralyzes the wearer.</UET_Armor_MindCleansing_Paralysis>
-    <UET_Armor_MindCleansing_Requirements>Requires accumulated neural heat.</UET_Armor_MindCleansing_Requirements>
-    <UET_Armor_MindCleansing_Restrictions>Cannot activate while downed, paralyzed by this ability or suffering from abasia.</UET_Armor_MindCleansing_Restrictions>
-	    <!-- Mind Cleansing Gizmo -->
-    <UET_Armor_MindCleansing_NoNeuralHeat>No neural heat to cleanse.</UET_Armor_MindCleansing_NoNeuralHeat>
-	    <!-- Kindle -->
-    <UET_Armor_Kindle_Ability>Kindle</UET_Armor_Kindle_Ability>
-    <UET_Armor_Kindle_FireSize>Initial fire size: {0}</UET_Armor_Kindle_FireSize>
-
-    <UET_Armor_Kindle_Effect>Creates an ordinary fire on a flammable cell within range.</UET_Armor_Kindle_Effect>
-    <UET_Armor_Kindle_Restrictions>Does not directly ignite pawns or objects.</UET_Armor_Kindle_Restrictions>
-    <UET_Armor_Kindle_ChargeCost>Consumes 1 charge upon successful ignition.</UET_Armor_Kindle_ChargeCost>
-    <UET_Armor_Kindle_Goodwill>Igniting cells occupied by members or property of non-hostile foreign factions may reduce goodwill with each affected faction.</UET_Armor_Kindle_Goodwill>
-	    <!-- Toxic Cloud -->
-    <UET_Armor_ToxicCloud_Ability>Toxic Cloud</UET_Armor_ToxicCloud_Ability>
-    <UET_Armor_ToxicCloud_GasAmount>Gas amount: {0} units</UET_Armor_ToxicCloud_GasAmount>
-
-    <UET_Armor_ToxicCloud_Effect>Releases toxic gas at the selected location.</UET_Armor_ToxicCloud_Effect>
-    <UET_Armor_ToxicCloud_GasMechanics>Uses standard toxic gas spread and dissipation mechanics.</UET_Armor_ToxicCloud_GasMechanics>
-    <UET_Armor_ToxicCloud_NoDirectDamage>Does not directly cause damage or toxic buildup.</UET_Armor_ToxicCloud_NoDirectDamage>
-    <UET_Armor_ToxicCloud_FriendlyFire>Can affect allies and the wearer.</UET_Armor_ToxicCloud_FriendlyFire>
-    <UET_Armor_ToxicCloud_Requirements>Requires a cell that allows gas movement.</UET_Armor_ToxicCloud_Requirements>
-    <UET_Armor_ToxicCloud_Goodwill>Reduces goodwill with neutral or allied factions whose units or objects occupy the target cell at activation.</UET_Armor_ToxicCloud_Goodwill>
-	    <!-- Stunning Pulse -->
-    <UET_Armor_StunningPulse_Ability>Stunning Pulse</UET_Armor_StunningPulse_Ability>
-    <UET_Armor_StunningPulse_AdaptationDuration>Target adaptation: {0} s</UET_Armor_StunningPulse_AdaptationDuration>
-
-    <UET_Armor_StunningPulse_Effect>Releases a focused pulse that temporarily stuns the selected target.</UET_Armor_StunningPulse_Effect>
-    <UET_Armor_StunningPulse_NoDamage>Deals no physical damage.</UET_Armor_StunningPulse_NoDamage>
-    <UET_Armor_StunningPulse_Adaptation>Targets cannot be stunned again by Stunning Pulse until adaptation expires.</UET_Armor_StunningPulse_Adaptation>
-    <UET_Armor_StunningPulse_Restrictions>Cannot stun targets immune to this effect.</UET_Armor_StunningPulse_Restrictions>
-    <UET_Armor_StunningPulse_ChargeCost>Consumes 1 charge and triggers cooldown even against adapted or immune targets.</UET_Armor_StunningPulse_ChargeCost>
-	    <!-- Shredding -->
-    <UET_Armor_Shredding_Ability>Shredding</UET_Armor_Shredding_Ability>
-
-    <UET_Armor_Shredding_Effect>Amplifies bleeding from all currently bleeding injuries on the selected target.</UET_Armor_Shredding_Effect>
-    <UET_Armor_Shredding_NoDamage>Deals no direct damage and creates no new injuries.</UET_Armor_Shredding_NoDamage>
-    <UET_Armor_Shredding_Duration>Persists until affected injuries stop bleeding.</UET_Armor_Shredding_Duration>
-    <UET_Armor_Shredding_Stacking>Repeated applications stack multiplicatively.</UET_Armor_Shredding_Stacking>
-    <UET_Armor_Shredding_NewInjuries>New injuries are unaffected unless Shredding is reapplied or they merge with an affected injury.</UET_Armor_Shredding_NewInjuries>
-    <UET_Armor_Shredding_Requirements>Requires at least one actively bleeding injury.</UET_Armor_Shredding_Requirements>
-	    <!-- Oppression -->
-    <UET_Armor_Oppression_Ability>Oppression</UET_Armor_Oppression_Ability>
-    <UET_Armor_Oppression_BaseSlowdown>Base slowdown: {0}%</UET_Armor_Oppression_BaseSlowdown>
-    <UET_Armor_Oppression_MaxSlowdown>Max slowdown: {0}%</UET_Armor_Oppression_MaxSlowdown>
-
-    <UET_Armor_Oppression_Effect>Temporarily reduces the target's movement and attack speed.</UET_Armor_Oppression_Effect>
-    <UET_Armor_Oppression_Susceptibility>Smaller and lighter targets are more susceptible.</UET_Armor_Oppression_Susceptibility>
-    <UET_Armor_Oppression_Resistance>Larger and heavier targets are more resistant.</UET_Armor_Oppression_Resistance>
-    <UET_Armor_Oppression_EquipmentResistance>Apparel and weapon mass can reduce effect strength by up to {0}%.</UET_Armor_Oppression_EquipmentResistance>
-    <UET_Armor_Oppression_NoStack>Reapplication replaces the effect and resets its duration.</UET_Armor_Oppression_NoStack>
-	    <!-- Oppression Gizmo -->
-    <UET_Armor_Oppression_Effectiveness>Effectiveness depends on the target's body size, body mass and equipped gear.</UET_Armor_Oppression_Effectiveness>
-	    <!-- Skybound -->
-    <UET_Armor_Skybound_Ability>Jump</UET_Armor_Skybound_Ability>
-    <UET_Armor_Skybound_JumpRange>Jump range: {0} cells</UET_Armor_Skybound_JumpRange>
-
-    <UET_Armor_Skybound_Effect>Allows the wearer to leap to a selected location within range.</UET_Armor_Skybound_Effect>
-    <UET_Armor_Skybound_Requirements>Requires a valid landing location.</UET_Armor_Skybound_Requirements>
-    <UET_Armor_Skybound_Restrictions>Follows standard jump targeting and landing restrictions.</UET_Armor_Skybound_Restrictions>
-    <UET_Armor_Skybound_Cooldown>Cooldown begins after a successful jump.</UET_Armor_Skybound_Cooldown>
-	    <!-- Neural Deafness -->
-    <UET_Armor_NeuralDeafness_Effect>Suppresses the wearer's psychic sensitivity while equipped.</UET_Armor_NeuralDeafness_Effect>
-    <UET_Armor_NeuralDeafness_Restrictions>Affects both beneficial and harmful psychic effects that depend on psychic sensitivity.</UET_Armor_NeuralDeafness_Restrictions>
-
-    <!-- Silence -->
-    <UET_Armor_Silence_Ability>Silence</UET_Armor_Silence_Ability>
-    <UET_Armor_Silence_Effect>Temporarily suppresses the selected target's psychic sensitivity.</UET_Armor_Silence_Effect>
-    <UET_Armor_Silence_NoStack>Reapplication refreshes duration instead of stacking.</UET_Armor_Silence_NoStack>
-    <UET_Armor_Silence_LegendaryOnly>Silence is only available on Legendary equipment.</UET_Armor_Silence_LegendaryOnly>
-	    <!-- Hasted -->
-    <UET_Armor_Hasted_Label>Hasted</UET_Armor_Hasted_Label>
-	    <!-- Productivity -->
-    <UET_Armor_Productivity_Label>Productivity</UET_Armor_Productivity_Label>
-		    <!-- Misc -->
+	<!-- Thermal Vent -->
+	<UET_Armor_ThermalVent_Damage>Burn damage per target: {0}</UET_Armor_ThermalVent_Damage>
+	<UET_Armor_ThermalVent_MaxHitParts>Max body parts hit per target: {0}</UET_Armor_ThermalVent_MaxHitParts>
+	<UET_Armor_ThermalVent_Distribution>Damage is split randomly across external body parts.</UET_Armor_ThermalVent_Distribution>
+	<UET_Armor_ThermalVent_FriendlyFire>Affects allies and enemies, but not the wearer.</UET_Armor_ThermalVent_FriendlyFire>
+	<!-- Shock -->
+	<UET_Armor_Shock_Effect>Electrical discharge may stun melee attackers.</UET_Armor_Shock_Effect>
+	<UET_Armor_Shock_Restrictions>Cannot affect targets immune or adapted to neural stuns, or already stunned.</UET_Armor_Shock_Restrictions>
+	<!-- Riposte -->
+	<UET_Armor_Riposte_Effect>May disarm melee attackers, forcing them to drop their primary weapon.</UET_Armor_Riposte_Effect>
+	<!-- Hemostasis -->
+	<UET_Armor_Hemostasis_Threshold>Bleeding threshold: {0}%</UET_Armor_Hemostasis_Threshold>
+	<UET_Armor_Hemostasis_BaseChance>Base activation chance: {0}%</UET_Armor_Hemostasis_BaseChance>
+	<UET_Armor_Hemostasis_AdditionalChance>Additional chance: +{0} pp per {1}% total bleeding</UET_Armor_Hemostasis_AdditionalChance>
+	<UET_Armor_Hemostasis_Trigger>May activate when damage raises total bleeding past a new threshold.</UET_Armor_Hemostasis_Trigger>
+	<UET_Armor_Hemostasis_Effect>Stops bleeding from the worst eligible bleeding wound without healing it.</UET_Armor_Hemostasis_Effect>
+	<UET_Armor_Hemostasis_Reopening>Further damage to the sealed wound may restart bleeding.</UET_Armor_Hemostasis_Reopening>
+	<!-- Hemocatalyst -->
+	<UET_Armor_Hemocatalyst_FocusGain>Psyfocus restored per injury damage: {0}%</UET_Armor_Hemocatalyst_FocusGain>
+	<UET_Armor_Hemocatalyst_Requirements>Requires an actual injury and missing psyfocus.</UET_Armor_Hemocatalyst_Requirements>
+	<!-- Aegis -->
+	<UET_Armor_Aegis_Absorption>Damage absorption: 100%</UET_Armor_Aegis_Absorption>
+	<UET_Armor_Aegis_DurabilityCost>Armor durability cost: {0}% of absorbed damage</UET_Armor_Aegis_DurabilityCost>
+	<UET_Armor_Aegis_Effect>Absorbed damage consumes armor durability instead of health.</UET_Armor_Aegis_Effect>
+	<UET_Armor_Aegis_Rounding>Durability cost is rounded up (min. 1 HP).</UET_Armor_Aegis_Rounding>
+	<!-- Overdrive -->
+	<UET_Armor_Overdrive_Ability>Overdrive</UET_Armor_Overdrive_Ability>
+	<UET_Armor_Overdrive_Aftereffect>Exhausted</UET_Armor_Overdrive_Aftereffect>
+	<UET_Armor_Overdrive_Effect>Temporarily boosts movement and attack speed.</UET_Armor_Overdrive_Effect>
+	<UET_Armor_Overdrive_Exhaustion>Causes severe exhaustion when the effect ends.</UET_Armor_Overdrive_Exhaustion>
+	<UET_Armor_Overdrive_Restrictions>Cannot activate during Overdrive or Exhausted.</UET_Armor_Overdrive_Restrictions>
+	<!-- Overdrive Gizmo -->
+	<UET_Armor_Overdrive_GizmoDesc>Temporarily increases movement and attack speed, followed by severe exhaustion.</UET_Armor_Overdrive_GizmoDesc>
+	<UET_Armor_Overdrive_BlockedByHediff>Overdrive or Exhausted is active.</UET_Armor_Overdrive_BlockedByHediff>
+	<!-- Technomancer -->
+	<UET_Armor_Technomancer_Ability>Mech Synch</UET_Armor_Technomancer_Ability>
+	<UET_Armor_Technomancer_Effect>Emits a synchronization pulse around the wearer.</UET_Armor_Technomancer_Effect>
+	<UET_Armor_Technomancer_Targets>Boosts nearby player-controlled mechanoids assigned to living player mechanitors.</UET_Armor_Technomancer_Targets>
+	<UET_Armor_Technomancer_Multiplicative>Capacity bonuses are multiplicative.</UET_Armor_Technomancer_Multiplicative>
+	<UET_Armor_Technomancer_NoMechanitor>The wearer need not be a mechanitor.</UET_Armor_Technomancer_NoMechanitor>
+	<UET_Armor_Technomancer_NoTargetLimit>No target limit.</UET_Armor_Technomancer_NoTargetLimit>
+	<UET_Armor_Technomancer_NoStack>Reapplication replaces the bonus and refreshes its duration.</UET_Armor_Technomancer_NoStack>
+	<UET_Armor_Technomancer_ChargeCost>Consumes 1 charge per successful activation, regardless of target count.</UET_Armor_Technomancer_ChargeCost>
+	<UET_Armor_Technomancer_EmptyPulse>Empty pulses consume no charges and trigger no cooldown.</UET_Armor_Technomancer_EmptyPulse>
+	<!-- Technomancer Gizmo -->
+	<UET_Armor_Technomancer_GizmoDesc>Boosts Moving and Manipulation of nearby friendly mechanoids controlled by a mechanitor.</UET_Armor_Technomancer_GizmoDesc>
+	<!-- Systemshock -->
+	<UET_Armor_Systemshock_Ability>EMP Burst</UET_Armor_Systemshock_Ability>
+	<UET_Armor_Systemshock_Radius>EMP radius: {0} cells</UET_Armor_Systemshock_Radius>
+	<UET_Armor_Systemshock_Effect>Releases an EMP at the selected location.</UET_Armor_Systemshock_Effect>
+	<UET_Armor_Systemshock_Adaptation>Uses standard EMP and adaptation mechanics.</UET_Armor_Systemshock_Adaptation>
+	<UET_Armor_Systemshock_NoFalloff>EMP strength does not decrease with distance.</UET_Armor_Systemshock_NoFalloff>
+	<UET_Armor_Systemshock_WallBlock>Walls block the pulse.</UET_Armor_Systemshock_WallBlock>
+	<UET_Armor_Systemshock_FriendlyFire>Can affect allies and the wearer.</UET_Armor_Systemshock_FriendlyFire>
+	<UET_Armor_Systemshock_Goodwill>Hitting neutral or allied mechanoids or pawns with qualifying implants reduces goodwill, even without an EMP effect.</UET_Armor_Systemshock_Goodwill>
+	<UET_Armor_Systemshock_ChargeCost>Consumes 1 charge per activation, even if no targets are affected.</UET_Armor_Systemshock_ChargeCost>
+	<!-- Systemshock Gizmo -->
+	<UET_Armor_Systemshock_GizmoDesc>Releases an EMP at the selected location, disrupting susceptible targets within its radius.</UET_Armor_Systemshock_GizmoDesc>
+	<!-- Medic -->
+	<UET_Armor_Medic_Ability>Medic</UET_Armor_Medic_Ability>
+	<UET_Armor_Medic_HealingPool>Healing pool: {0} HP</UET_Armor_Medic_HealingPool>
+	<UET_Armor_Medic_Effect>Instantly heals non-permanent injuries on a selected pawn.</UET_Armor_Medic_Effect>
+	<UET_Armor_Medic_Distribution>Heals eligible injuries in random order until the pool is depleted.</UET_Armor_Medic_Distribution>
+	<UET_Armor_Medic_Restrictions>Cannot heal permanent injuries, cure diseases or restore missing body parts.</UET_Armor_Medic_Restrictions>
+	<UET_Armor_Medic_UnusedHealing>Unused healing is lost.</UET_Armor_Medic_UnusedHealing>
+	<UET_Armor_Medic_ChargeCost>Consumes 1 charge upon successful healing.</UET_Armor_Medic_ChargeCost>
+	<!-- Medic Gizmo -->
+	<UET_Armor_Medic_GizmoDesc>Releases medical nanites to heal injuries on a selected pawn.</UET_Armor_Medic_GizmoDesc>
+	<!-- Berserk -->
+	<UET_Armor_Berserk_Ability>Berserk</UET_Armor_Berserk_Ability>
+	<UET_Armor_Berserk_Effect>Forces the target into a berserk mental state.</UET_Armor_Berserk_Effect>
+	<UET_Armor_Berserk_Scaling>Duration scales with target psychic sensitivity, capped at {0}% sensitivity.</UET_Armor_Berserk_Scaling>
+	<UET_Armor_Berserk_Restrictions>Cannot affect mechanoids, psychically deaf or downed pawns, or pawns already in a mental state.</UET_Armor_Berserk_Restrictions>
+	<UET_Armor_Berserk_Goodwill>Targeting members of non-hostile foreign factions may reduce goodwill.</UET_Armor_Berserk_Goodwill>
+	<!-- Mind Cleansing -->
+	<UET_Armor_MindCleansing_Ability>Mind Cleansing</UET_Armor_MindCleansing_Ability>
+	<UET_Armor_MindCleansing_HeatRemoval>Neural heat removed: 100%</UET_Armor_MindCleansing_HeatRemoval>
+	<UET_Armor_MindCleansing_Effect>Instantly removes all neural heat from the wearer.</UET_Armor_MindCleansing_Effect>
+	<UET_Armor_MindCleansing_Paralysis>Temporarily paralyzes the wearer.</UET_Armor_MindCleansing_Paralysis>
+	<UET_Armor_MindCleansing_Requirements>Requires accumulated neural heat.</UET_Armor_MindCleansing_Requirements>
+	<UET_Armor_MindCleansing_Restrictions>Cannot activate while downed, paralyzed by this ability or suffering from abasia.</UET_Armor_MindCleansing_Restrictions>
+	<!-- Mind Cleansing Gizmo -->
+	<UET_Armor_MindCleansing_NoNeuralHeat>No neural heat to cleanse.</UET_Armor_MindCleansing_NoNeuralHeat>
+	<!-- Kindle -->
+	<UET_Armor_Kindle_Ability>Kindle</UET_Armor_Kindle_Ability>
+	<UET_Armor_Kindle_FireSize>Initial fire size: {0}</UET_Armor_Kindle_FireSize>
+	<UET_Armor_Kindle_Effect>Creates an ordinary fire on a flammable cell within range.</UET_Armor_Kindle_Effect>
+	<UET_Armor_Kindle_Restrictions>Does not directly ignite pawns or objects.</UET_Armor_Kindle_Restrictions>
+	<UET_Armor_Kindle_ChargeCost>Consumes 1 charge upon successful ignition.</UET_Armor_Kindle_ChargeCost>
+	<UET_Armor_Kindle_Goodwill>Igniting cells occupied by members or property of non-hostile foreign factions may reduce goodwill with each affected faction.</UET_Armor_Kindle_Goodwill>
+	<!-- Toxic Cloud -->
+	<UET_Armor_ToxicCloud_Ability>Toxic Cloud</UET_Armor_ToxicCloud_Ability>
+	<UET_Armor_ToxicCloud_GasAmount>Gas amount: {0} units</UET_Armor_ToxicCloud_GasAmount>
+	<UET_Armor_ToxicCloud_Effect>Releases toxic gas at the selected location.</UET_Armor_ToxicCloud_Effect>
+	<UET_Armor_ToxicCloud_GasMechanics>Uses standard toxic gas spread and dissipation mechanics.</UET_Armor_ToxicCloud_GasMechanics>
+	<UET_Armor_ToxicCloud_NoDirectDamage>Does not directly cause damage or toxic buildup.</UET_Armor_ToxicCloud_NoDirectDamage>
+	<UET_Armor_ToxicCloud_FriendlyFire>Can affect allies and the wearer.</UET_Armor_ToxicCloud_FriendlyFire>
+	<UET_Armor_ToxicCloud_Requirements>Requires a cell that allows gas movement.</UET_Armor_ToxicCloud_Requirements>
+	<UET_Armor_ToxicCloud_Goodwill>Reduces goodwill with neutral or allied factions whose units or objects occupy the target cell at activation.</UET_Armor_ToxicCloud_Goodwill>
+	<!-- Stunning Pulse -->
+	<UET_Armor_StunningPulse_Ability>Stunning Pulse</UET_Armor_StunningPulse_Ability>
+	<UET_Armor_StunningPulse_Effect>Releases a focused pulse that temporarily stuns the selected target.</UET_Armor_StunningPulse_Effect>
+	<UET_Armor_StunningPulse_NoDamage>Deals no physical damage.</UET_Armor_StunningPulse_NoDamage>
+	<UET_Armor_StunningPulse_Adaptation>Targets cannot be stunned again by Stunning Pulse until adaptation expires.</UET_Armor_StunningPulse_Adaptation>
+	<UET_Armor_StunningPulse_Restrictions>Cannot stun targets immune to this effect.</UET_Armor_StunningPulse_Restrictions>
+	<UET_Armor_StunningPulse_ChargeCost>Consumes 1 charge and triggers cooldown even against adapted or immune targets.</UET_Armor_StunningPulse_ChargeCost>
+	<!-- Shredding -->
+	<UET_Armor_Shredding_Ability>Shredding</UET_Armor_Shredding_Ability>
+	<UET_Armor_Shredding_Effect>Amplifies bleeding from all currently bleeding injuries on the selected target.</UET_Armor_Shredding_Effect>
+	<UET_Armor_Shredding_NoDamage>Deals no direct damage and creates no new injuries.</UET_Armor_Shredding_NoDamage>
+	<UET_Armor_Shredding_Duration>Persists until affected injuries stop bleeding.</UET_Armor_Shredding_Duration>
+	<UET_Armor_Shredding_Stacking>Repeated applications stack multiplicatively.</UET_Armor_Shredding_Stacking>
+	<UET_Armor_Shredding_NewInjuries>New injuries are unaffected unless Shredding is reapplied or they merge with an affected injury.</UET_Armor_Shredding_NewInjuries>
+	<UET_Armor_Shredding_Requirements>Requires at least one actively bleeding injury.</UET_Armor_Shredding_Requirements>
+	<!-- Oppression -->
+	<UET_Armor_Oppression_Ability>Oppression</UET_Armor_Oppression_Ability>
+	<UET_Armor_Oppression_BaseSlowdown>Base slowdown: {0}%</UET_Armor_Oppression_BaseSlowdown>
+	<UET_Armor_Oppression_MaxSlowdown>Max slowdown: {0}%</UET_Armor_Oppression_MaxSlowdown>
+	<UET_Armor_Oppression_Effect>Temporarily reduces the target's movement and attack speed.</UET_Armor_Oppression_Effect>
+	<UET_Armor_Oppression_Susceptibility>Smaller and lighter targets are more susceptible.</UET_Armor_Oppression_Susceptibility>
+	<UET_Armor_Oppression_Resistance>Larger and heavier targets are more resistant.</UET_Armor_Oppression_Resistance>
+	<UET_Armor_Oppression_EquipmentResistance>Apparel and weapon mass can reduce effect strength by up to {0}%.</UET_Armor_Oppression_EquipmentResistance>
+	<UET_Armor_Oppression_NoStack>Reapplication replaces the effect and resets its duration.</UET_Armor_Oppression_NoStack>
+	<!-- Oppression Gizmo -->
+	<UET_Armor_Oppression_Effectiveness>Effectiveness depends on the target's body size, body mass and equipped gear.</UET_Armor_Oppression_Effectiveness>
+	<!-- Skybound -->
+	<UET_Armor_Skybound_Ability>Jump</UET_Armor_Skybound_Ability>
+	<UET_Armor_Skybound_JumpRange>Jump range: {0} cells</UET_Armor_Skybound_JumpRange>
+	<UET_Armor_Skybound_Effect>Allows the wearer to leap to a selected location within range.</UET_Armor_Skybound_Effect>
+	<UET_Armor_Skybound_Requirements>Requires a valid landing location.</UET_Armor_Skybound_Requirements>
+	<UET_Armor_Skybound_Restrictions>Follows standard jump targeting and landing restrictions.</UET_Armor_Skybound_Restrictions>
+	<UET_Armor_Skybound_Cooldown>Cooldown begins after a successful jump.</UET_Armor_Skybound_Cooldown>
+	<!-- Neural Deafness -->
+	<UET_Armor_NeuralDeafness_Effect>Suppresses the wearer's psychic sensitivity while equipped.</UET_Armor_NeuralDeafness_Effect>
+	<UET_Armor_NeuralDeafness_Restrictions>Affects both beneficial and harmful psychic effects that depend on psychic sensitivity.</UET_Armor_NeuralDeafness_Restrictions>
+	<!-- Silence -->
+	<UET_Armor_Silence_Ability>Silence</UET_Armor_Silence_Ability>
+	<UET_Armor_Silence_Effect>Temporarily suppresses the selected target's psychic sensitivity.</UET_Armor_Silence_Effect>
+	<UET_Armor_Silence_NoStack>Reapplication refreshes duration instead of stacking.</UET_Armor_Silence_NoStack>
+	<UET_Armor_Silence_LegendaryOnly>Silence is only available on Legendary equipment.</UET_Armor_Silence_LegendaryOnly>
+	<!-- Hasted -->
+	<UET_Armor_Hasted_Label>Hasted</UET_Armor_Hasted_Label>
+	<!-- Productivity -->
+	<UET_Armor_Productivity_Label>Productivity</UET_Armor_Productivity_Label>
+	<!-- Misc -->
 	<UET_Armor_MindCleansing_ParalysisTime>Paralysis duration: {0}</UET_Armor_MindCleansing_ParalysisTime>
 	<UET_Armor_StunningPulse_AdaptationTime>Adaptation duration: {0}</UET_Armor_StunningPulse_AdaptationTime>
 	<UET_Armor_Overdrive_ExhaustionTime>Exhaustion duration: {0}</UET_Armor_Overdrive_ExhaustionTime>
-
-<UET_Armor_Berserk_BaseTime>Base duration: {0} (100% psychic sensitivity)</UET_Armor_Berserk_BaseTime>
-
-<UET_Armor_Berserk_MaxTime>Maximum duration: {0}</UET_Armor_Berserk_MaxTime>
-	
+	<UET_Armor_Berserk_BaseTime>Base duration: {0} (100% psychic sensitivity)</UET_Armor_Berserk_BaseTime>
+	<UET_Armor_Berserk_MaxTime>Maximum duration: {0}</UET_Armor_Berserk_MaxTime>
 </LanguageData>

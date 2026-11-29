@@ -8,14 +8,8 @@
 	<!-- Abilities -->
 	<UET_Common_Ability>Ability: {0}</UET_Common_Ability>
 	<UET_Common_Aftereffect>Aftereffect: {0}</UET_Common_Aftereffect>
-	<!-- Time -->
-	<UET_Common_DurationSeconds>Duration: {0} s</UET_Common_DurationSeconds>
-	<UET_Common_DurationHours>Duration: {0} in-game hours</UET_Common_DurationHours>
-	<UET_Common_CooldownSeconds>Cooldown: {0} s</UET_Common_CooldownSeconds>
-	<UET_Common_CooldownHours>Cooldown: {0} in-game hours</UET_Common_CooldownHours>
 	<!-- Charges -->
 	<UET_Common_MaxCharges>Max charges: {0}</UET_Common_MaxCharges>
-	<UET_Common_ChargeRegen>Charge regeneration: 1 per {0} in-game hours</UET_Common_ChargeRegen>
 	<UET_Common_ConsumesCharge>Consumes 1 charge per successful activation.</UET_Common_ConsumesCharge>
 	<UET_Common_ConsumesChargeOnAttempt>Consumes 1 charge per attempt, even on failure.</UET_Common_ConsumesChargeOnAttempt>
 	<UET_Common_NoChargeCost>Does not consume charges.</UET_Common_NoChargeCost>
@@ -34,18 +28,13 @@
 	<UET_Common_RequiresBiotech>Requires Biotech.</UET_Common_RequiresBiotech>
 	<!-- Gizmo charges -->
 	<UET_Common_CurrentCharges>Charges: {0}/{1}</UET_Common_CurrentCharges>
-	<UET_Common_ChargeRegenDays>Charge regeneration: {0} days</UET_Common_ChargeRegenDays>
 	<UET_Common_NoChargesConfigured>No charges configured.</UET_Common_NoChargesConfigured>
-	<UET_Common_RemainingCooldown>Ability is on cooldown: {0} s.</UET_Common_RemainingCooldown>
 	<UET_Common_CannotActivate>Cannot activate {0}.</UET_Common_CannotActivate>
 	<!-- Gizmo disabled reasons -->
 	<UET_Common_WearerCannotActivate>Wearer cannot activate {0}.</UET_Common_WearerCannotActivate>
 	<UET_Common_AbilityActive>{0} is active.</UET_Common_AbilityActive>
 	<UET_Common_AbilityOnCooldown>{0} is on cooldown.</UET_Common_AbilityOnCooldown>
 	<UET_Common_NoChargesAvailable>No charges available.</UET_Common_NoChargesAvailable>
-	<UET_Common_RemainingCooldownHours>Cooldown: {0} in-game hours remaining.</UET_Common_RemainingCooldownHours>
-	<!-- Hediff labels -->
-	<UET_Common_EffectStrengthAndDuration>{0}, {1} s</UET_Common_EffectStrengthAndDuration>
 	<!-- Effects panel -->
 	<UET_UI_Effects>Effects</UET_UI_Effects>
 	<UET_UI_StatusActive>Active</UET_UI_StatusActive>
@@ -58,10 +47,6 @@
 	<!-- Compact charge display -->
 	<UET_UI_ChargeCounter>{0}/{1}</UET_UI_ChargeCounter>
 	<UET_UI_ChargeCounterWithRegen>{0} ({1})</UET_UI_ChargeCounterWithRegen>
-	<!-- Compact time formatting -->
-	<UET_Common_TimeSeconds>{0} s</UET_Common_TimeSeconds>
-	<UET_Common_TimeMinutes>{0} m</UET_Common_TimeMinutes>
-	<UET_Common_TimeHours>{0} h</UET_Common_TimeHours>
 	<!-- Armor coverage categories -->
 	<UET_Common_BodyCategoryHead>Head</UET_Common_BodyCategoryHead>
 	<UET_Common_BodyCategoryNeck>Neck</UET_Common_BodyCategoryNeck>
@@ -84,10 +69,10 @@
 	<UET_Common_BodyCategoryShoulder>Shoulder</UET_Common_BodyCategoryShoulder>
 	<UET_Common_BodyCategoryBody>Body</UET_Common_BodyCategoryBody>
 	<UET_Common_UnknownBodyPart>Unknown part</UET_Common_UnknownBodyPart>
-		<!-- Time/Skill -->
+	<!-- Time/Skill -->
 	<UET_Common_Cooldown>Cooldown: {0}</UET_Common_Cooldown>
-<UET_Common_RemainingCooldownTime>Ability is on cooldown: {0} remaining.</UET_Common_RemainingCooldownTime>
-<UET_Common_Duration>Duration: {0}</UET_Common_Duration>
-<UET_Common_ChargeRegenTime>Charge regeneration: {0}</UET_Common_ChargeRegenTime>
-<UET_Common_EffectStrengthAndTime>{0}, {1}</UET_Common_EffectStrengthAndTime>
+	<UET_Common_RemainingCooldownTime>Ability is on cooldown: {0} remaining.</UET_Common_RemainingCooldownTime>
+	<UET_Common_Duration>Duration: {0}</UET_Common_Duration>
+	<UET_Common_ChargeRegenTime>Charge regeneration: 1 per {0}</UET_Common_ChargeRegenTime>
+	<UET_Common_EffectStrengthAndTime>{0}, {1}</UET_Common_EffectStrengthAndTime>
 </LanguageData>
