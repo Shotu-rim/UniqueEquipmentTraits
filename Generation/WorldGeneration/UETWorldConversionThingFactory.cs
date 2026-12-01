@@ -127,7 +127,7 @@ namespace UniqueEquipmentTraits.Utilities
             }
         }
 
-        private static bool HasValidTrait(Thing thing)
+        internal static bool HasValidTrait(Thing thing)
         {
             if (thing == null || thing.def == null)
                 return false;

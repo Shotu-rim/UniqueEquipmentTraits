@@ -239,6 +239,11 @@
     <Compile Include="EffectsDisplay\UETWeaponEffectDisplayAdapter.cs" />
     <Compile Include="Generation\Patches\Patch_QuestNode_Root_AncientMercenaries.cs" />
     <Compile Include="Generation\Patches\UETUniqueEquipmentUtility.cs" />
+    <Compile Include="Generation\RaidGeneration\Patch_IncidentWorker_Raid_TryGenerateRaidInfo.cs" />
+    <Compile Include="Generation\RaidGeneration\UETRaidEquipmentEligibility.cs" />
+    <Compile Include="Generation\RaidGeneration\UETRaidEquipmentFactory.cs" />
+    <Compile Include="Generation\RaidGeneration\UETRaidEquipmentReplacer.cs" />
+    <Compile Include="Generation\RaidGeneration\UETRaidEquipmentSelector.cs" />
     <Compile Include="Weapons\Patches\Health\NaniteImplantDefInjector.cs" />
     <Compile Include="Weapons\UETEquipmentStateManager.cs" />
     <Compile Include="Weapons\Effects\UETStunUtility.cs" />
